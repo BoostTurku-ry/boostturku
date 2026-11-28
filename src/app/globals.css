@@ -31,6 +31,16 @@
   --color-her-ink: #1f2f7a; /* navy accent text */
   --color-her-night: #1a2358; /* navy panels */
 
+  /* Admin panel: a soft canvas with raised panels, and status colours for applications. */
+  --color-canvas: #f6f5f3;
+  --color-panel: #ffffff;
+  --color-good: #1d7a4b;
+  --color-good-soft: #e5f3eb;
+  --color-warn: #9a5b00;
+  --color-warn-soft: #fbf0dc;
+  --color-info: #2f46b0;
+  --color-info-soft: #eceffb;
+
   --radius-card: 1rem;
 
   --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -78,6 +88,14 @@
   --color-her-soft: #1c1618;
   --color-her-ink: #b4c0ff;
   --color-her-night: #171d3d;
+  --color-canvas: #0f0e0e;
+  --color-panel: #181616;
+  --color-good: #63cf96;
+  --color-good-soft: #132219;
+  --color-warn: #eeb25c;
+  --color-warn-soft: #261e11;
+  --color-info: #9fb0ff;
+  --color-info-soft: #171b2e;
 }
 
 :root {

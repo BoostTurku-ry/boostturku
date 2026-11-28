@@ -1,8 +1,8 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { QuestionsEditor } from "@/components/admin/QuestionsEditor";
-import { inputClass, labelClass } from "@/components/admin/ui";
+import { Card, CardHeader, Field, Switch, buttonClass, inputClass, textareaClass } from "@/components/admin/ui";
 import type { Question } from "@/content/applications";
 import { saveRound, type SaveRoundState } from "@/lib/admin/actions";
 import { cn } from "@/lib/cn";
@@ -24,84 +24,97 @@ type RoundSettingsFormProps = {
 
 export function RoundSettingsForm({ round, opensLocal, closesLocal }: RoundSettingsFormProps) {
   const [state, action, pending] = useActionState<SaveRoundState, FormData>(saveRound, { status: "idle" });
+  const [dirty, setDirty] = useState(false);
   const isChair = round.kind === "chair";
+  const message = pending ? "Saving…" : dirty ? "Unsaved changes" : state.message;
 
   return (
     // Submitted by hand instead of <form action>: React resets forms after an action,
     // which would snap the question-type dropdowns back to their first option.
     <form
-      className="space-y-10"
+      className="space-y-6"
+      onChange={() => setDirty(true)}
+      onClick={(e) => {
+        // Question edits that don't fire a change event (move, remove, add) also count.
+        if ((e.target as HTMLElement).closest("button[type=button]")) setDirty(true);
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
+        setDirty(false);
         startTransition(() => action(data));
       }}
     >
       <input type="hidden" name="id" value={round.id} />
       <input type="hidden" name="kind" value={round.kind} />
 
-      <section className="space-y-4">
-        <label className="flex items-start gap-3 border-y border-line py-4">
-          <input type="checkbox" name="is_published" defaultChecked={round.is_published} className="mt-1 accent-boost" />
-          <span>
-            <span className="block text-sm text-ink">Published</span>
-            <span className="block text-xs text-ink-muted">
-              When on, the form accepts applications between the opening and closing time, and the program page shows an Apply button.
-            </span>
-          </span>
-        </label>
-
-        <div className="grid gap-4 sm:grid-cols-[1fr_12rem_12rem]">
-          <label className="block">
-            <span className={labelClass}>Title</span>
-            <input name="title" defaultValue={round.title} required className={cn(inputClass, "mt-1")} />
-          </label>
-          <label className="block">
-            <span className={labelClass}>Opens (Finnish time)</span>
-            <input type="datetime-local" name="opens_at" defaultValue={opensLocal} required className={cn(inputClass, "mt-1")} />
-          </label>
-          <label className="block">
-            <span className={labelClass}>Closes (Finnish time)</span>
-            <input type="datetime-local" name="closes_at" defaultValue={closesLocal} required className={cn(inputClass, "mt-1")} />
-          </label>
+      <Card as="section">
+        <CardHeader title="Visibility" />
+        <div className="divide-y divide-line">
+          <div className="px-5 py-4">
+            <Switch
+              name="is_published"
+              defaultChecked={round.is_published}
+              label="Published"
+              description="The form accepts applications between the opening and closing time, and the program page shows an Apply button."
+            />
+          </div>
+          {isChair && (
+            <div className="px-5 py-4">
+              <Switch
+                name="show_candidates"
+                defaultChecked={round.show_candidates}
+                label="Candidates page"
+                description="Show the candidates you approve at /apply/chair/candidates. Only applicants who agreed to be published can be shown."
+              />
+            </div>
+          )}
         </div>
+      </Card>
 
-        <label className="block">
-          <span className={labelClass}>Introduction shown next to the form (optional, Markdown: **bold**, lists, links)</span>
-          <textarea
-            name="intro"
-            rows={6}
-            defaultValue={round.intro}
-            placeholder={isChair ? "Timeline, what the role involves, the association meeting date…" : "What happens after applying, key dates…"}
-            className={cn(inputClass, "mt-1 h-auto py-2 leading-relaxed")}
-          />
-        </label>
-
-        {isChair && (
-          <label className="flex items-start gap-3 text-sm">
-            <input type="checkbox" name="show_candidates" defaultChecked={round.show_candidates} className="mt-1 accent-boost" />
-            <span>
-              <span className="block text-ink">Candidates page</span>
-              <span className="block text-xs text-ink-muted">
-                Show candidates you approve at /apply/chair/candidates. Only applicants who agreed to be published can be shown.
-              </span>
-            </span>
-          </label>
-        )}
-      </section>
-
-      <section>
-        <h2 className="text-sm font-medium text-ink">Questions</h2>
-        <div className="mt-2">
-          <QuestionsEditor initial={round.questions} allowPublic={isChair} />
+      <Card as="section">
+        <CardHeader title="Details" />
+        <div className="space-y-5 px-5 py-5">
+          <Field label="Title">
+            <input name="title" defaultValue={round.title} required className={inputClass} />
+          </Field>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Opens" hint="Finnish time">
+              <input type="datetime-local" name="opens_at" defaultValue={opensLocal} required className={inputClass} />
+            </Field>
+            <Field label="Closes" hint="Finnish time">
+              <input type="datetime-local" name="closes_at" defaultValue={closesLocal} required className={inputClass} />
+            </Field>
+          </div>
+          <Field label="Introduction" hint="Shown next to the form. Optional. Markdown works: **bold**, lists and links.">
+            <textarea
+              name="intro"
+              rows={6}
+              defaultValue={round.intro}
+              placeholder={isChair ? "Timeline, what the role involves, the association meeting date…" : "What happens after applying, key dates…"}
+              className={textareaClass}
+            />
+          </Field>
         </div>
-      </section>
+      </Card>
 
-      <div className="flex items-center gap-4 border-t border-line pt-5">
-        <button type="submit" disabled={pending} className="h-9 rounded-sm bg-ink px-4 text-sm text-paper transition-colors hover:bg-ink/85 disabled:opacity-60">
-          {pending ? "Saving…" : "Save changes"}
-        </button>
-        {state.message && <p className={cn("text-sm", state.status === "error" ? "text-boost" : "text-ink-muted")}>{state.message}</p>}
+      <Card as="section">
+        <CardHeader title="Questions" description="Name and email are always asked. Answers stay linked to a question even if you rename it." />
+        <QuestionsEditor initial={round.questions} allowPublic={isChair} />
+      </Card>
+
+      <div className="sticky bottom-4 z-10">
+        <Card className="flex items-center justify-between gap-4 px-4 py-3 shadow-[0_12px_32px_-12px_rgb(37_3_26/0.25)]">
+          <p
+            role="status"
+            className={cn("text-[13px]", state.status === "error" && !dirty && !pending ? "text-boost" : dirty ? "text-ink-soft" : "text-ink-muted")}
+          >
+            {message ?? "All changes saved."}
+          </p>
+          <button type="submit" disabled={pending} className={buttonClass("primary")}>
+            {pending ? "Saving…" : "Save changes"}
+          </button>
+        </Card>
       </div>
     </form>
   );

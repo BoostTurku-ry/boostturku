@@ -1,8 +1,25 @@
+import { File02Icon, InboxIcon, UserAdd01Icon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { AdminHeader, Empty, List, SectionTitle, Skeleton, Status, formatDate, formatDateTime } from "@/components/admin/ui";
+import {
+  AdminHeader,
+  Avatar,
+  Card,
+  CardHeader,
+  CardLink,
+  Empty,
+  Icon,
+  List,
+  Skeleton,
+  Status,
+  buttonClass,
+  formatDate,
+  formatRelative,
+  type IconSvgElement,
+} from "@/components/admin/ui";
+import { applicationKinds } from "@/content/applications";
 import { getOverview, listRounds } from "@/lib/admin/data";
 import { roundState } from "@/lib/applications";
 import { formatShortDate } from "@/lib/helsinki-time";
@@ -12,11 +29,39 @@ export const metadata: Metadata = { title: "Overview" };
 export default function AdminOverviewPage() {
   return (
     <>
-      <AdminHeader title="Overview" />
-      <Suspense fallback={<Skeleton rows={8} />}>
+      <AdminHeader title="Overview" intro="What's new since you last looked, and the rounds that are running." />
+      <Suspense
+        fallback={
+          <div className="space-y-6">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {Array.from({ length: 4 }, (_, i) => (
+                <Card key={i} className="h-[7.5rem] animate-pulse" />
+              ))}
+            </div>
+            <Skeleton rows={3} />
+          </div>
+        }
+      >
         <Overview />
       </Suspense>
     </>
+  );
+}
+
+function Stat({ label, value, hint, href, icon, highlight }: { label: string; value: number; hint: string; href: string; icon: IconSvgElement; highlight?: boolean }) {
+  return (
+    <Link href={href} className="group">
+      <Card className="h-full p-4 transition-colors group-hover:border-ink/20 sm:p-5">
+        <div className="flex items-center justify-between">
+          <span className="text-[13px] text-ink-muted">{label}</span>
+          <span className={highlight ? "text-boost" : "text-ink-muted"}>
+            <Icon icon={icon} size={17} />
+          </span>
+        </div>
+        <p className="heading mt-3 text-3xl leading-none text-ink tabular-nums">{value}</p>
+        <p className={highlight ? "mt-2 text-xs font-medium text-boost" : "mt-2 text-xs text-ink-muted"}>{hint}</p>
+      </Card>
+    </Link>
   );
 }
 
@@ -25,93 +70,111 @@ async function Overview() {
   const [o, rounds] = await Promise.all([getOverview(), listRounds()]);
   const live = rounds.filter((r) => r.is_published && roundState(r) !== "closed");
 
-  const figures = [
-    { label: "new applications", value: o.newApplications, href: "/admin/applications" },
-    { label: "new messages", value: o.newMessages, href: "/admin/messages" },
-    { label: "active members", value: o.activeMembers, href: "/admin/members" },
-    { label: "joined in 30 days", value: o.joinedLast30Days, href: "/admin/members" },
-  ];
-
   return (
-    <div className="space-y-12">
-      <dl className="grid grid-cols-2 gap-y-4 border-y border-line py-5 sm:grid-cols-4">
-        {figures.map((f) => (
-          <Link key={f.label} href={f.href} className="group">
-            <dd className="text-2xl text-ink tabular-nums group-hover:text-boost">{f.value}</dd>
-            <dt className="text-xs text-ink-muted">{f.label}</dt>
-          </Link>
-        ))}
-      </dl>
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat
+          label="Applications"
+          value={o.newApplications}
+          hint={o.newApplications ? "Waiting for review" : "All reviewed"}
+          href="/admin/applications"
+          icon={File02Icon}
+          highlight={o.newApplications > 0}
+        />
+        <Stat
+          label="Messages"
+          value={o.newMessages}
+          hint={o.newMessages ? "Waiting for a reply" : "Inbox clear"}
+          href="/admin/messages"
+          icon={InboxIcon}
+          highlight={o.newMessages > 0}
+        />
+        <Stat label="Members" value={o.activeMembers} hint="Active in the register" href="/admin/members" icon={UserGroupIcon} />
+        <Stat label="New members" value={o.joinedLast30Days} hint="Joined in the last 30 days" href="/admin/members" icon={UserAdd01Icon} />
+      </div>
 
-      <section>
-        <SectionTitle action={<Link href="/admin/applications">All rounds →</Link>}>Application rounds</SectionTitle>
+      <Card as="section">
+        <CardHeader title="Running rounds" description="Published rounds that are open or about to open." action={<CardLink href="/admin/applications">All rounds</CardLink>} />
         {live.length ? (
           <List>
             {live.map((r) => {
               const state = roundState(r);
               return (
                 <li key={r.id}>
-                  <Link href={`/admin/applications/${r.id}`} className="flex items-center justify-between gap-4 py-3 hover:text-boost">
-                    <span className="min-w-0 truncate text-sm text-ink">{r.title}</span>
-                    <span className="flex shrink-0 items-center gap-4 text-xs text-ink-muted">
-                      <span>{r.application_count} applied</span>
-                      <Status tone={state === "open" ? "accent" : "neutral"}>
-                        {state === "open" ? `Open until ${formatShortDate(r.closes_at)}` : `Opens ${formatShortDate(r.opens_at)}`}
-                      </Status>
+                  <Link
+                    href={`/admin/applications/${r.id}`}
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-3.5 transition-colors hover:bg-canvas/60 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-6"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-medium text-ink">{r.title}</span>
+                      <span className="block text-xs text-ink-muted">{applicationKinds[r.kind].label}</span>
                     </span>
+                    <span className="order-3 text-[13px] text-ink-soft tabular-nums sm:order-none">
+                      {r.application_count} applied
+                      {r.new_count > 0 && <span className="text-boost"> · {r.new_count} new</span>}
+                    </span>
+                    <Status tone={state === "open" ? "good" : "neutral"} className="justify-self-end">
+                      {state === "open" ? `Open until ${formatShortDate(r.closes_at)}` : `Opens ${formatShortDate(r.opens_at)}`}
+                    </Status>
                   </Link>
                 </li>
               );
             })}
           </List>
         ) : (
-          <Empty>
-            No application rounds are open.{" "}
-            <Link href="/admin/applications" className="text-ink underline underline-offset-4">
-              Open one
+          <Empty icon={File02Icon} title="No rounds are running">
+            <Link href="/admin/applications" className={buttonClass("secondary", "sm") + " mt-3"}>
+              Open a round
             </Link>
           </Empty>
         )}
-      </section>
+      </Card>
 
-      <div className="grid gap-12 lg:grid-cols-2">
-        <section>
-          <SectionTitle action={<Link href="/admin/messages?status=all">All →</Link>}>Latest messages</SectionTitle>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card as="section">
+          <CardHeader title="Latest messages" action={<CardLink href="/admin/messages?status=all">Inbox</CardLink>} />
           {o.latestMessages.length ? (
             <List>
               {o.latestMessages.map((m) => (
-                <li key={m.id} className="py-3">
-                  <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="truncate text-ink">{m.name}</span>
-                    {m.status === "new" ? <Status tone="accent">New</Status> : <Status tone="muted">Handled</Status>}
-                  </div>
-                  <p className="mt-0.5 truncate text-xs text-ink-muted">
-                    {m.topic} · {formatDateTime(m.created_at)}
-                  </p>
+                <li key={m.id}>
+                  <Link href={m.status === "new" ? "/admin/messages" : "/admin/messages?status=all"} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-canvas/60">
+                    <Avatar name={m.name} size="sm" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="truncate text-sm font-medium text-ink">{m.name}</span>
+                        {m.status === "new" && <span aria-label="New" className="size-1.5 shrink-0 rounded-full bg-boost" />}
+                      </span>
+                      <span className="block truncate text-xs text-ink-muted">{m.topic}</span>
+                    </span>
+                    <span className="shrink-0 text-xs text-ink-muted">{formatRelative(m.created_at)}</span>
+                  </Link>
                 </li>
               ))}
             </List>
           ) : (
-            <Empty>No messages yet.</Empty>
+            <Empty icon={InboxIcon}>No messages yet.</Empty>
           )}
-        </section>
-        <section>
-          <SectionTitle action={<Link href="/admin/members">All →</Link>}>Newest members</SectionTitle>
+        </Card>
+
+        <Card as="section">
+          <CardHeader title="Newest members" action={<CardLink href="/admin/members">Register</CardLink>} />
           {o.latestMembers.length ? (
             <List>
               {o.latestMembers.map((m) => (
-                <li key={m.id} className="flex items-center justify-between gap-3 py-3 text-sm">
-                  <span className="min-w-0 truncate text-ink">
-                    {m.name} <span className="text-ink-muted">· {m.school}</span>
+                <li key={m.id} className="flex items-center gap-3 px-5 py-3">
+                  <Avatar name={m.name} size="sm" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-ink">{m.name}</span>
+                    <span className="block truncate text-xs text-ink-muted">{m.school}</span>
                   </span>
                   <span className="shrink-0 text-xs text-ink-muted">{formatDate(m.joined_at)}</span>
                 </li>
               ))}
             </List>
           ) : (
-            <Empty>No members yet.</Empty>
+            <Empty icon={UserGroupIcon}>No members yet.</Empty>
           )}
-        </section>
+        </Card>
       </div>
     </div>
   );
