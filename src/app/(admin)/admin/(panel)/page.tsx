@@ -22,6 +22,7 @@ import {
 import { applicationKinds } from "@/content/applications";
 import { getOverview, listRounds } from "@/lib/admin/data";
 import { roundState } from "@/lib/applications";
+import { env, hasEmail } from "@/lib/env";
 import { formatShortDate } from "@/lib/helsinki-time";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -65,6 +66,27 @@ function Stat({ label, value, hint, href, icon, highlight }: { label: string; va
   );
 }
 
+/** Lists settings that are still missing on this deployment (see .env.example). Hidden once everything is set. */
+function SetupNotice() {
+  const missing = [
+    !hasEmail() && "RESEND_API_KEY is not set, so no emails are sent: no confirmations to people who join or apply, no notes to the board.",
+    hasEmail() && !env.notifyEmail && "NOTIFY_EMAIL is not set, so the board isn't told about new members, messages or applications.",
+    process.env.VERCEL_ENV === "production" && !env.cronSecret && "CRON_SECRET is not set, so the daily clean-up and the weekly member backup don't run.",
+  ].filter(Boolean);
+  if (!missing.length) return null;
+  return (
+    <Card className="border-warn/30 bg-warn-soft/60 px-5 py-4">
+      <p className="text-sm font-medium text-ink">Setup isn&apos;t finished</p>
+      <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[13px] text-ink-soft">
+        {missing.map((m) => (
+          <li key={String(m)}>{m}</li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-ink-muted">Add the values in Vercel under Settings → Environment Variables, then redeploy. See the README.</p>
+    </Card>
+  );
+}
+
 async function Overview() {
   await connection();
   const [o, rounds] = await Promise.all([getOverview(), listRounds()]);
@@ -72,6 +94,7 @@ async function Overview() {
 
   return (
     <div className="space-y-6">
+      <SetupNotice />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat
           label="Applications"
