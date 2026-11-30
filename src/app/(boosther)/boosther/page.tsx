@@ -10,7 +10,6 @@ import {
   BoostHerOffer,
   BoostHerPartners,
   BoostHerQuote,
-  BoostHerTeam,
   BoostHerWhy,
 } from "@/components/boosther/BoostHerSections";
 import { boostHer, boostHerPhotos } from "@/content/boosther";
@@ -50,7 +49,6 @@ export default async function BoostHerPage() {
       <BoostHerMoments />
       <BoostHerQuote />
       <BoostHerAudience />
-      <BoostHerTeam />
       <BoostHerFaq />
       <BoostHerJoin />
       <BoostHerPartners />
