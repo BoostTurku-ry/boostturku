@@ -1,6 +1,6 @@
 import "server-only";
 import type { ApplicationStatus } from "@/content/applications";
-import { requireAdmin } from "@/lib/admin/auth";
+import { getAdmin, requireAdmin } from "@/lib/admin/auth";
 import type { Round } from "@/lib/applications";
 import { createUserClient } from "@/lib/supabase/server";
 
@@ -55,6 +55,17 @@ export async function getOverview() {
     latestMessages: latestMessages.data ?? [],
     newApplications: newApplications.count ?? 0,
   };
+}
+
+/** New applications and messages for the sidebar badges. Null when nobody is signed in. */
+export async function getNavCounts() {
+  if (!(await getAdmin())) return null;
+  const supabase = await createUserClient();
+  const [applications, messages] = await Promise.all([
+    supabase.from("applications").select("id", { count: "exact", head: true }).eq("status", "new"),
+    supabase.from("contact_messages").select("id", { count: "exact", head: true }).eq("status", "new"),
+  ]);
+  return { applications: applications.count ?? 0, messages: messages.count ?? 0 };
 }
 
 export async function listMembers({ q, school, status = "active" }: MemberFilters) {

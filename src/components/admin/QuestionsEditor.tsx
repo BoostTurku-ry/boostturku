@@ -1,8 +1,9 @@
 "use client";
 
+import { Add01Icon, ArrowDown01Icon, ArrowUp01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { useState } from "react";
 import type { Question, QuestionType } from "@/content/applications";
-import { inputClass, labelClass } from "@/components/admin/ui";
+import { Field, Icon, buttonClass, inputClass, textareaClass } from "@/components/admin/ui";
 import { cn } from "@/lib/cn";
 
 const TYPES: { value: QuestionType; label: string }[] = [
@@ -18,6 +19,8 @@ type Draft = Question & { key: string; optionsText?: string };
 
 let next = 0;
 const toDraft = (q: Question): Draft => ({ ...q, key: `q${next++}`, optionsText: q.options?.join("\n") });
+
+const checkboxClass = "size-4 rounded accent-boost";
 
 /**
  * Edits a round's questions. The list is sent to the server as JSON in a hidden
@@ -46,80 +49,83 @@ export function QuestionsEditor({ initial, allowPublic }: { initial: Question[];
     options: q.type === "select" ? (q.optionsText ?? "").split("\n").map((o) => o.trim()).filter(Boolean) : undefined,
   }));
 
+  const iconButton = cn(buttonClass("ghost", "icon"), "size-7 text-ink-muted");
+
   return (
     <div>
       <input type="hidden" name="questions" value={JSON.stringify(payload)} />
-      <p className="text-xs text-ink-muted">Name and email are always asked. Answers stay linked to a question even if you rename it.</p>
-      <ol className="mt-3 divide-y divide-line border-y border-line">
+      <ol className="divide-y divide-line">
         {items.map((q, i) => (
-          <li key={q.key} className="grid gap-3 py-4 sm:grid-cols-[1.5rem_1fr_auto]">
-            <span className="pt-2 text-xs text-ink-muted tabular-nums">{i + 1}</span>
-            <div className="grid gap-3">
-              <div className="grid gap-3 sm:grid-cols-[1fr_10rem]">
-                <label className="block">
-                  <span className={labelClass}>Question</span>
-                  <input className={cn(inputClass, "mt-1")} value={q.label} onChange={(e) => update(q.key, { label: e.target.value })} />
-                </label>
-                <label className="block">
-                  <span className={labelClass}>Type</span>
-                  <select className={cn(inputClass, "mt-1")} value={q.type} onChange={(e) => update(q.key, { type: e.target.value as QuestionType })}>
+          <li key={q.key} className="flex gap-4 px-5 py-5">
+            <span className="mt-7 grid size-6 shrink-0 place-items-center rounded-full bg-ink/[0.06] text-[11px] font-semibold text-ink-soft tabular-nums">{i + 1}</span>
+            <div className="grid min-w-0 flex-1 gap-4">
+              <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_10rem]">
+                <Field label="Question">
+                  <input className={inputClass} value={q.label} placeholder="What would you like to ask?" onChange={(e) => update(q.key, { label: e.target.value })} />
+                </Field>
+                <Field label="Answer type">
+                  <select className={inputClass} value={q.type} onChange={(e) => update(q.key, { type: e.target.value as QuestionType })}>
                     {TYPES.map((t) => (
                       <option key={t.value} value={t.value}>
                         {t.label}
                       </option>
                     ))}
                   </select>
-                </label>
+                </Field>
               </div>
               {q.type === "select" && (
-                <label className="block">
-                  <span className={labelClass}>Options, one per line</span>
-                  <textarea
-                    rows={3}
-                    className={cn(inputClass, "mt-1 h-auto py-2")}
-                    value={q.optionsText ?? ""}
-                    onChange={(e) => update(q.key, { optionsText: e.target.value })}
-                  />
-                </label>
+                <Field label="Options" hint="One per line.">
+                  <textarea rows={3} className={textareaClass} value={q.optionsText ?? ""} onChange={(e) => update(q.key, { optionsText: e.target.value })} />
+                </Field>
               )}
-              <label className="block">
-                <span className={labelClass}>Help text (optional)</span>
-                <input className={cn(inputClass, "mt-1")} value={q.help ?? ""} onChange={(e) => update(q.key, { help: e.target.value })} />
-              </label>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
-                <label className="flex items-center gap-2">
-                  <input type="checkbox" checked={q.required} onChange={(e) => update(q.key, { required: e.target.checked })} className="accent-boost" />
-                  Required
-                </label>
-                {allowPublic && (
-                  <label className="flex items-center gap-2">
-                    <input type="checkbox" checked={Boolean(q.public)} onChange={(e) => update(q.key, { public: e.target.checked })} className="accent-boost" />
-                    Show on candidates page
+              <Field label="Help text (optional)">
+                <input className={inputClass} value={q.help ?? ""} onChange={(e) => update(q.key, { help: e.target.value })} />
+              </Field>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ink-soft">
+                  <label className="flex cursor-pointer items-center gap-2">
+                    <input type="checkbox" checked={q.required} onChange={(e) => update(q.key, { required: e.target.checked })} className={checkboxClass} />
+                    Required
                   </label>
-                )}
+                  {allowPublic && (
+                    <label className="flex cursor-pointer items-center gap-2">
+                      <input type="checkbox" checked={Boolean(q.public)} onChange={(e) => update(q.key, { public: e.target.checked })} className={checkboxClass} />
+                      Show on candidates page
+                    </label>
+                  )}
+                </div>
+                <div className="flex items-center gap-0.5">
+                  <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up" title="Move up" className={iconButton}>
+                    <Icon icon={ArrowUp01Icon} />
+                  </button>
+                  <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} aria-label="Move down" title="Move down" className={iconButton}>
+                    <Icon icon={ArrowDown01Icon} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setItems((list) => list.filter((x) => x.key !== q.key))}
+                    aria-label="Remove question"
+                    title="Remove question"
+                    className={cn(iconButton, "hover:bg-boost-soft hover:text-boost")}
+                  >
+                    <Icon icon={Delete02Icon} />
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="flex gap-1 text-xs sm:flex-col sm:items-end">
-              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className="px-1 text-ink-muted hover:text-ink disabled:opacity-30">
-                ↑ Up
-              </button>
-              <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} className="px-1 text-ink-muted hover:text-ink disabled:opacity-30">
-                ↓ Down
-              </button>
-              <button type="button" onClick={() => setItems((list) => list.filter((x) => x.key !== q.key))} className="px-1 text-boost hover:underline">
-                Remove
-              </button>
             </div>
           </li>
         ))}
       </ol>
-      <button
-        type="button"
-        onClick={() => setItems((list) => [...list, toDraft({ id: "", label: "", type: "short", required: false })])}
-        className="mt-3 text-sm text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
-      >
-        + Add a question
-      </button>
+      <div className="border-t border-line px-5 py-4">
+        <button
+          type="button"
+          onClick={() => setItems((list) => [...list, toDraft({ id: "", label: "", type: "short", required: false })])}
+          className={buttonClass("secondary", "sm")}
+        >
+          <Icon icon={Add01Icon} />
+          Add a question
+        </button>
+      </div>
     </div>
   );
 }

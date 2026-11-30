@@ -120,15 +120,26 @@ Forms save to **Supabase** (free plan), emails go through **Resend**, and the si
 - Applications are deleted 12 months after their round closes.
 
 **One-time setup**
+
+*Now (no domain needed)*
 1. **Supabase:** create a project in the **EU North (Stockholm)** region, under a Boost-owned login (not a personal one).
-   - In the SQL editor, run `supabase/migrations/20261127120000_init.sql`.
+   - Create the tables by running **all three** files in `supabase/migrations/`, oldest first, in the SQL editor (`…_init.sql`, `…_applications.sql`, `…_volunteer_applications.sql`). Or from this folder: `npx supabase link --project-ref <project ref>`, then `npx supabase db push`.
    - Add the first board member: `insert into public.admins (email, name) values ('you@boostturku.com', 'Your Name');`. Add the rest of the board from `/admin/access`.
-   - In Authentication → URL Configuration, set the Site URL to `https://www.boostturku.com` and add `https://www.boostturku.com/auth/callback` and `http://localhost:3000/auth/callback` as redirect URLs.
-2. **Resend:** add and verify the `boostturku.com` domain (DNS records), and create an API key.
-   - In Supabase, Authentication → Emails → SMTP settings, use Resend as the sender (`smtp.resend.com`, port 465, user `resend`, the API key as password). Supabase's built-in sender is heavily rate limited, so sign-in links may not arrive without this.
-   - Optional: to let sign-in links open on a different device than the one that requested them, change the Magic Link template's link to `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email`.
-3. **Vercel:** import the GitHub repo under a Boost-owned account, and add the variables from `.env.example` (Project → Settings → Environment Variables). `vercel.json` sets the server region to Stockholm and schedules the daily job.
-4. **Local development** uses a local Supabase in Docker (needs Docker Desktop running):
+   - Authentication → URL Configuration: set the Site URL to the live address (the `.vercel.app` one for now) and add these redirect URLs: `https://www.boostturku.com/auth/callback`, the production `.vercel.app` address plus `/auth/callback`, `https://*-<vercel-team-slug>.vercel.app/auth/callback` (preview branches like staging; the team slug is the last part of a preview URL) and `http://localhost:3000/auth/callback`. Don't allow every `*.vercel.app`: that would accept other people's sites too.
+   - Until Resend is connected, Supabase's built-in sender only emails members of your Supabase team, and only a few per hour. Sign in with an address that's on the team until then.
+2. **Vercel:** import the GitHub repo under a Boost-owned account. `vercel.json` sets the server region to Stockholm and schedules the daily job.
+   - Add the variables from `.env.example` (Project → Settings → Environment Variables) for Production and Preview: the three Supabase keys, `CRON_SECRET` (any long random string) and `NOTIFY_EMAIL`.
+   - `NEXT_PUBLIC_SITE_URL` can be left out: production uses the project's production domain and previews use their own URL. If you set it, set it for Production only.
+   - Redeploy after changing variables. The admin overview lists anything still missing.
+
+*When the domain is available*
+3. **Domain:** in Vercel → Settings → Domains, add `www.boostturku.com` as the main domain and `boostturku.com` redirecting to it, then create the DNS records Vercel shows. In Supabase, change the Site URL to `https://www.boostturku.com`.
+4. **Resend:** add the `boostturku.com` domain, add the DNS records it shows (DKIM, plus SPF and MX on the `send` subdomain, so they don't touch the domain's normal email), wait until it says Verified, and create an API key with sending access.
+   - In Vercel, add `RESEND_API_KEY` and `EMAIL_FROM` (an address on the verified domain, e.g. `Boost Turku <noreply@boostturku.com>`), optionally `BACKUP_EMAIL`, and redeploy.
+   - In Supabase, Authentication → Emails → SMTP settings: turn on custom SMTP with host `smtp.resend.com`, port 465, user `resend`, the API key as password, and the same sender address. Sign-in links then reach any board member.
+   - Optional: to let sign-in links open on a different device than the one that requested them, change the Magic Link template's link to `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email`.
+   - Test: send yourself a message through the contact form and check that `NOTIFY_EMAIL` gets the note.
+5. **Local development** uses a local Supabase in Docker (needs Docker Desktop running):
    - `npm run db:start` starts it, applies the migrations and seeds a test admin. It prints the local URL and keys.
    - Copy `.env.example` to `.env.local` and fill in those local values (`NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321` plus the printed publishable and secret keys).
    - `npm run dev`, then sign in at `http://localhost:3000/admin/login` as `admin@boostturku.local`. The sign-in email lands in the local mail viewer at `http://127.0.0.1:54324`.

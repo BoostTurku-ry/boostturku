@@ -1,41 +1,33 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
+import { buttonClass } from "@/components/admin/ui";
 import { cn } from "@/lib/cn";
-
-type Variant = "primary" | "outline" | "danger" | "quiet";
-
-const styles: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-ink/85",
-  outline: "border border-line text-ink hover:border-ink/30",
-  danger: "text-boost hover:underline",
-  quiet: "text-ink-muted hover:text-ink",
-};
 
 type SubmitButtonProps = {
   children: React.ReactNode;
-  variant?: Variant;
+  variant?: "primary" | "secondary" | "ghost" | "danger";
+  size?: "sm" | "md" | "icon";
   /** Ask before submitting (e.g. "Delete this member permanently?"). */
   confirm?: string;
+  /** Accessible name, needed for icon-only buttons. */
+  label?: string;
   className?: string;
 };
 
 /** Submit button for admin forms: disables while pending and can ask for confirmation. */
-export function SubmitButton({ children, variant = "outline", confirm, className }: SubmitButtonProps) {
+export function SubmitButton({ children, variant = "secondary", size = "sm", confirm, label, className }: SubmitButtonProps) {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
       disabled={pending}
+      aria-label={label}
+      title={label}
       onClick={(event) => {
         if (confirm && !window.confirm(confirm)) event.preventDefault();
       }}
-      className={cn(
-        "inline-flex h-8 items-center justify-center rounded-sm text-[13px] whitespace-nowrap transition-colors disabled:opacity-50",
-        variant === "danger" || variant === "quiet" ? "px-1" : "px-3",
-        styles[variant],
-        className,
-      )}
+      className={cn(buttonClass(variant, size), pending && "cursor-wait", className)}
     >
       {children}
     </button>

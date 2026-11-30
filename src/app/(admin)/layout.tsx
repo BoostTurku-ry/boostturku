@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 
 /** Board-only area. No public header or footer. */
 export default function AdminRootLayout({ children }: LayoutProps<"/">) {
-  return <div className="flex min-h-svh flex-1 flex-col bg-paper">{children}</div>;
+  return <div className="flex min-h-svh flex-1 flex-col bg-canvas">{children}</div>;
 }
