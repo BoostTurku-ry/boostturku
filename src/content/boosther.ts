@@ -25,7 +25,6 @@ export const boostHerNav = [
   { label: "About", href: "#about" },
   { label: "What we do", href: "#what-we-do" },
   { label: "Events", href: "#events" },
-  { label: "Team", href: "#team" },
 ];
 
 const photo = (name: string, alt: string, width: number, height: number, focus?: string): Photo => ({
@@ -95,6 +94,7 @@ export const boostHerMoments: { photo: Photo; wide: boolean }[] = [
 
 export const boostHerQuote = { text: "To inspire people, don't show them your super powers.", accent: "Show them theirs." };
 
+/** Not shown for now: the team section comes back once the new team is set (BoostHerTeam renders it). */
 export const boostHerTeam: Person[] = [
   { name: "Wilma", role: "Team Lead", photo: "/images/people/boosther/wilma.jpg", linkedin: "https://linkedin.com/in/wilma-tiainen/" },
   { name: "India", role: "KM & Mentoring Program Lead", photo: "/images/people/boosther/india.jpg", focus: "38% 30%", linkedin: "https://www.linkedin.com/in/india-claudino/" },
