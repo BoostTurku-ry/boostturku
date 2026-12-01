@@ -39,7 +39,8 @@ export function GallerySection() {
           </ButtonLink>
         </div>
 
-        <div className="h-[25rem] sm:h-[27rem] lg:col-span-8">
+        {/* Narrow enough that the arrows sit next to the cards rather than at the far edges. */}
+        <div className="mx-auto h-[25rem] w-full max-w-[44rem] sm:h-[27rem] lg:col-span-8">
           <DepthCarousel
             items={items}
             cardWidth={280}
