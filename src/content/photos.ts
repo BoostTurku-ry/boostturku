@@ -5,18 +5,6 @@ import type { Photo } from "./types";
  * originals to 2000px on the long side). Single source for alt text and size.
  */
 export const photos = {
-  teamRedHoodies: {
-    src: "/images/community/team-red-hoodies.jpg",
-    alt: "The Boost team in red Boost hoodies, posing together in a park",
-    width: 2000,
-    height: 1335,
-  },
-  winner2019: {
-    src: "/images/community/winner-2019.jpg",
-    alt: "The 2019 Startup Journey winners in red Boost hoodies holding a giant 10,000 euro cheque",
-    width: 2000,
-    height: 1333,
-  },
   sponsorWall: {
     src: "/images/community/sponsor-wall.jpg",
     alt: "Boost members posing in front of a partner wall at a startup event",
@@ -28,12 +16,6 @@ export const photos = {
     alt: "Boost members in front of the Golden Gate Bridge on the Silicon Valley study trip",
     width: 2000,
     height: 1335,
-  },
-  chequeOnStage: {
-    src: "/images/community/cheque-on-stage.jpg",
-    alt: "Winners on stage holding a giant prize cheque",
-    width: 2000,
-    height: 1333,
   },
   boardByTheWater: {
     src: "/images/community/board-by-the-water.jpg",
@@ -149,17 +131,17 @@ export const photos = {
     width: 2000,
     height: 1500,
   },
-  femaleFounderNight: {
-    src: "/images/community/female-founder-night.jpg",
-    alt: "A laptop showing the Female Founder Night screen next to a glass of champagne",
-    width: 1333,
-    height: 2000,
-  },
   demoDayGroup: {
     src: "/images/community/demo-day-group.jpg",
     alt: "Founders, coaches and organisers together on stage after Demo Day",
     width: 2000,
     height: 1125,
+  },
+  femaleFounderNight: {
+    src: "/images/community/female-founder-night.jpg",
+    alt: "A laptop showing the Female Founder Night screen next to a glass of champagne",
+    width: 1333,
+    height: 2000,
   },
   boostSignSeaside: {
     src: "/images/community/boost-sign-seaside.jpg",
@@ -258,6 +240,79 @@ export const photos = {
     width: 1333,
     height: 2000,
     focus: "60% 40%",
+  },
+  journeyWinner2025: {
+    src: "/images/community/journey-winner-2025.jpg",
+    alt: "The Startup Journey 2025 winner on stage holding a 1,000 euro cheque",
+    width: 1333,
+    height: 2000,
+    focus: "50% 55%",
+  },
+  journeyTeeAudience: {
+    src: "/images/community/journey-tee-audience.jpg",
+    alt: "A Startup Journey organiser in the program T-shirt facing the Demo Day audience",
+    width: 2000,
+    height: 1333,
+  },
+  demoDayTalk: {
+    src: "/images/community/demo-day-talk.jpg",
+    alt: "A speaker on the Demo Day stage in front of a large video screen",
+    width: 2000,
+    height: 1333,
+  },
+  pitchCallToAction: {
+    src: "/images/community/pitch-call-to-action.jpg",
+    alt: "A founder finishing his Demo Day pitch with a QR code on the screen behind him",
+    width: 2000,
+    height: 1333,
+    focus: "60% 50%",
+  },
+  journeyWorkshop: {
+    src: "/images/community/journey-workshop.jpg",
+    alt: "Startup Journey teams at their desks listening to a coach in the program space",
+    width: 2000,
+    height: 1333,
+  },
+  forestGroup: {
+    src: "/images/community/forest-group.jpg",
+    alt: "A big Boost group in a forest, gathered around the wooden Boost sign",
+    width: 1280,
+    height: 960,
+  },
+  demoDayHost: {
+    src: "/images/community/demo-day-host.jpg",
+    alt: "A speaker with a microphone on the Startup Journey Demo Day stage",
+    width: 1333,
+    height: 2000,
+    focus: "50% 30%",
+  },
+  pitchOnStage: {
+    src: "/images/community/pitch-on-stage.jpg",
+    alt: "A founder in a dark suit pitching on the Demo Day stage",
+    width: 1333,
+    height: 2000,
+    focus: "50% 45%",
+  },
+  founderPitch: {
+    src: "/images/community/founder-pitch.jpg",
+    alt: "A founder pitching in front of his team's photo on the big screen",
+    width: 1333,
+    height: 2000,
+    focus: "50% 50%",
+  },
+  boostTeeTalk: {
+    src: "/images/community/boost-tee-talk.jpg",
+    alt: "A Boost team member in a Boost T-shirt speaking to the Demo Day audience",
+    width: 1333,
+    height: 2000,
+    focus: "50% 45%",
+  },
+  communityHero: {
+    src: "/images/community/community-hero.jpg",
+    alt: "Vesa Palander on stage with his Community Hero award at Startup Journey Demo Day",
+    width: 1333,
+    height: 2000,
+    focus: "50% 55%",
   },
 } satisfies Record<string, Photo>;
 
