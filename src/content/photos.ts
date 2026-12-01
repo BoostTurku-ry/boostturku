@@ -131,12 +131,6 @@ export const photos = {
     width: 2000,
     height: 1333,
   },
-  packedHall: {
-    src: "/images/community/packed-hall.jpg",
-    alt: "A full hall of students at a Boost talk in an industrial venue",
-    width: 2000,
-    height: 1333,
-  },
   redLightDuo: {
     src: "/images/community/red-light-duo.jpg",
     alt: "Two Boost members posing together at an evening event",
@@ -185,23 +179,85 @@ export const photos = {
     width: 2000,
     height: 1333,
   },
-  boostSignCelebration: {
-    src: "/images/community/boost-sign-celebration.jpg",
-    alt: "Boost members celebrating with the wooden Boost sign",
-    width: 2000,
-    height: 1333,
-  },
   demoDayAudience: {
     src: "/images/community/demo-day-audience.jpg",
     alt: "The audience reacting during Startup Journey Demo Day",
     width: 2000,
     height: 1325,
   },
-  demoDaySpeaker: {
-    src: "/images/community/demo-day-speaker.jpg",
-    alt: "A speaker presenting on the Startup Journey Demo Day stage",
+  // Boost event, autumn 2026 (camera originals in "boost new pics", resized to 2000px, metadata removed).
+  seatedAudience: {
+    src: "/images/community/seated-audience.jpg",
+    alt: "Students seated in rows, laughing and listening at a Boost event",
     width: 2000,
-    height: 1325,
+    height: 1333,
+    focus: "50% 45%",
+  },
+  programsTalk: {
+    src: "/images/community/programs-talk.jpg",
+    alt: "A speaker on stage in a dark hall, presenting Startup Marathon and Startup Journey on the big screen",
+    width: 2000,
+    height: 1333,
+    focus: "45% 40%",
+  },
+  redHallCrowd: {
+    src: "/images/community/red-hall-crowd.jpg",
+    alt: "A crowd in a red-lit hall listening to a talk",
+    width: 2000,
+    height: 1333,
+    focus: "50% 55%",
+  },
+  networkingGuests: {
+    src: "/images/community/networking-guests.jpg",
+    alt: "Smiling guests holding drinks at a busy Boost event",
+    width: 2000,
+    height: 1333,
+  },
+  crewLineup: {
+    src: "/images/community/crew-lineup.jpg",
+    alt: "The Boost crew lined up arm in arm in Boost shirts",
+    width: 2000,
+    height: 1333,
+    focus: "50% 45%",
+  },
+  hoodieDuo: {
+    src: "/images/community/hoodie-duo.jpg",
+    alt: "Two Boost team members in a Boost hoodie and T-shirt, laughing",
+    width: 2000,
+    height: 1333,
+  },
+  popcornCrew: {
+    src: "/images/community/popcorn-crew.jpg",
+    alt: "Boost volunteers in red T-shirts serving popcorn to a guest",
+    width: 2000,
+    height: 1333,
+  },
+  deckChairs: {
+    src: "/images/community/deck-chairs.jpg",
+    alt: "Two guests sitting in Boost deck chairs against a white brick wall",
+    width: 2000,
+    height: 1333,
+    focus: "50% 55%",
+  },
+  redTeeDuo: {
+    src: "/images/community/red-tee-duo.jpg",
+    alt: "Two Boost volunteers in Boost T-shirts posing with drinks",
+    width: 2000,
+    height: 1333,
+  },
+  welcomeDuo: {
+    src: "/images/community/welcome-duo.jpg",
+    alt: "Two Boost team members welcoming guests with open arms",
+    width: 2000,
+    height: 1333,
+    focus: "40% 45%",
+  },
+  cottonCandy: {
+    src: "/images/community/cotton-candy.jpg",
+    alt: "A Boost volunteer making cotton candy for guests",
+    width: 1333,
+    height: 2000,
+    focus: "60% 40%",
   },
 } satisfies Record<string, Photo>;
 

@@ -7,7 +7,7 @@ import type { Photo } from "./types";
  */
 export const gallery = {
   /** About: life in the community. One large + four. */
-  about: [photos.teamRedHoodies, photos.goldenGate, photos.boardByTheWater, photos.sponsorWall, photos.boostSignCelebration],
+  about: [photos.teamRedHoodies, photos.goldenGate, photos.boardByTheWater, photos.sponsorWall, photos.crewLineup],
   /** Events page strip between upcoming and archive. */
   events: [
     photos.redVenueTalk,
@@ -19,19 +19,20 @@ export const gallery = {
     photos.demoDayAudience,
     photos.breakfastPrep,
     photos.boostHerPanel,
-    photos.packedHall,
+    photos.redHallCrowd,
+    photos.networkingGuests,
   ],
   /** Get involved: the people who run Boost. One large + four. */
   involved: [photos.teamBlackHoodies, photos.breakfastPrep, photos.boostHerHosts, photos.eventSelfie, photos.boostSignToast],
   /** Alumni: winners and Demo Day. */
-  alumni: [photos.winner2019, photos.journeyWinner, photos.chequeOnStage, photos.demoDaySpeaker, photos.sponsorWall, photos.demoDayAudience],
+  alumni: [photos.winner2019, photos.journeyWinner, photos.chequeOnStage, photos.demoDayGroup, photos.sponsorWall, photos.demoDayAudience],
   /** Contact page. One large + two. */
   contact: [photos.redLightDuo, photos.boostSignToast, photos.eventStand],
   /** Page header stacks (PageHero): the first photo is the print in front. Keep them 3:2. */
   heroes: {
     programs: [photos.chequeOnStage, photos.demoDayAudience, photos.teamRedHoodies],
     contact: [photos.crewBoostBanner, photos.teamRedHoodies, photos.sponsorWall],
-    events: [photos.packedHall, photos.audienceSteps, photos.demoDayAudience],
+    events: [photos.seatedAudience, photos.audienceSteps, photos.demoDayAudience],
     boosther: [photos.boostHerCelebration, photos.boostHerBrunch, photos.boostHerPanel],
     alumni: [photos.winner2019, photos.demoDayGroup, photos.journeyWinner],
     involved: [photos.boostBar, photos.eventStand, photos.goldenGate],
