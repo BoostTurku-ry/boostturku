@@ -15,7 +15,7 @@ export const ways: { title: string; body: string; cta?: { label: string; href: s
   {
     title: "Volunteer",
     body: "Help run an event, host a workshop or join a project team. It's the easiest way to meet the community and see how Boost works.",
-    cta: { label: "Apply to volunteer", href: "/apply/volunteer" },
+    cta: { label: "How to volunteer", href: "/apply/volunteer" },
   },
   {
     title: "Join the board",
@@ -31,6 +31,5 @@ export const ways: { title: string; body: string; cta?: { label: string; href: s
 export const boardFacts = [
   { label: "Chairperson", value: "About 20–25 hours a week" },
   { label: "Board member", value: "About 10–15 hours a week" },
-  { label: "Compensation (2026)", value: "€500/month chair · €300/month board" },
   { label: "Applications", value: "Each autumn, before the fall meeting" },
 ];

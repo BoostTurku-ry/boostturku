@@ -32,10 +32,6 @@ const boardFaq: FaqItem[] = [
       "Roughly 20–25 hours a week for the chairperson and 10–15 hours a week for board members. It depends on you: if you're building a project you care about, you'll probably put in more.",
   },
   {
-    question: "Is the board work paid?",
-    answer: `Board compensation was introduced in 2024. In 2026 it is ${boardFacts.find((f) => f.label.startsWith("Compensation"))?.value ?? "decided each year with the budget"}. The amount for the next year is set when the association confirms the budget.`,
-  },
-  {
     question: "Can I get study credits?",
     answer:
       'It depends on where you study. At the University of Turku, the "Boost related activities" course gives 2–6 ECTS depending on how much you take part.',
@@ -117,7 +113,6 @@ const roles: Record<"volunteer" | "board" | "chair", ApplyInfo> = {
     photo: photos.crewBoostBanner,
     facts: [
       { label: "Time", value: "About 20–25 hours a week" },
-      { label: "Compensation (2026)", value: "€500/month" },
       { label: "Elected at", value: "The fall association meeting" },
       { label: "Who can run", value: "Any Boost member" },
     ],
