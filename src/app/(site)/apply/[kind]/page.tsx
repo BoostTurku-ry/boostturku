@@ -13,8 +13,12 @@ import { applicationKinds, isApplicationKind, type ApplicationKind } from "@/con
 import { getApplyInfo, type ApplyInfo } from "@/content/applyInfo";
 import { site } from "@/content/site";
 import { getPublishedRounds, pickRound } from "@/lib/applications";
+import { cn } from "@/lib/cn";
 import { formatDeadline } from "@/lib/helsinki-time";
 import { renderMarkdown } from "@/lib/markdown";
+
+const BOARD_EMAIL = "board@boostturku.com";
+const INSTAGRAM = site.socials.find((s) => s.label === "Instagram")?.href ?? "https://www.instagram.com/boostturku/";
 
 export function generateStaticParams() {
   return Object.keys(applicationKinds).map((kind) => ({ kind }));
@@ -55,20 +59,44 @@ async function Round({ kind }: { kind: ApplicationKind }) {
 
   if (!picked || picked.state !== "open") {
     const info = getApplyInfo(kind);
+    // Volunteering has no application rounds: people can join any time by reaching out.
+    const alwaysOpen = kind === "volunteer";
     return (
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <h1 className="heading text-[clamp(2.25rem,4.5vw,3.5rem)]">{picked?.round.title ?? `${meta.label} applications`}</h1>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
-            {picked?.state === "upcoming"
-              ? `Applications open on ${formatDeadline(picked.round.opens_at)}.`
-              : "Applications aren't open right now."}{" "}
-            Follow our Telegram channel to hear the moment they open. Until then, here&apos;s what to know before you apply.
-          </p>
+          {alwaysOpen ? (
+            <>
+              <h1 className="heading text-[clamp(2.25rem,4.5vw,3.5rem)]">Volunteer with Boost</h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+                There&apos;s no application round: new people are welcome any time. Send us a message on Instagram or
+                email{" "}
+                <a href={`mailto:${BOARD_EMAIL}`} className="text-ink underline decoration-line underline-offset-4">
+                  {BOARD_EMAIL}
+                </a>{" "}
+                and tell us what you&apos;d like to do.
+              </p>
+            </>
+          ) : (
+            <>
+              <h1 className="heading text-[clamp(2.25rem,4.5vw,3.5rem)]">{picked?.round.title ?? `${meta.label} applications`}</h1>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">
+                {picked?.state === "upcoming"
+                  ? `Applications open on ${formatDeadline(picked.round.opens_at)}.`
+                  : "Applications aren't open right now."}{" "}
+                Follow our Telegram channel to hear the moment they open. Until then, here&apos;s what to know before you apply.
+              </p>
+            </>
+          )}
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={site.community.telegram.href ?? site.links.luma} arrow>
-              Follow on Telegram
-            </ButtonLink>
+            {alwaysOpen ? (
+              <ButtonLink href={INSTAGRAM} arrow>
+                Message us on Instagram
+              </ButtonLink>
+            ) : (
+              <ButtonLink href={site.community.telegram.href ?? site.links.luma} arrow>
+                Follow on Telegram
+              </ButtonLink>
+            )}
             <ButtonLink href={meta.programHref} variant="outline">
               {meta.programHref.startsWith("/programs") ? `About ${meta.label}` : "Ways to get involved"}
             </ButtonLink>
@@ -142,7 +170,12 @@ function ApplyDetails({ info, programHref, label }: { info: ApplyInfo; programHr
           }
         />
 
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl
+          className={cn(
+            "mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line",
+            info.facts.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4",
+          )}
+        >
           {info.facts.map((fact) => (
             <div key={fact.label} className="bg-paper p-6">
               <dt className="meta-label text-ink-muted">{fact.label}</dt>

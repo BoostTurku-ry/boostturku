@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const stats = [
   { value: 180, suffix: "+", label: "Companies founded" },
   { value: 17, label: "Years of founders" },
-  { value: 66.7, prefix: "€", suffix: "M", decimals: 1, label: "Combined revenue, 2023" },
+  { value: 66.7, prefix: "€", suffix: "M", decimals: 1, label: "Combined revenue" },
   { value: 47.2, prefix: "€", suffix: "M", decimals: 1, label: "Venture capital raised" },
 ];
 
@@ -40,6 +40,7 @@ export default async function AlumniPage() {
             </div>
           ))}
         </dl>
+        <p className="mt-3 text-xs text-ink-muted">Figures are from 2023.</p>
       </PageHero>
 
       <PhotoMarquee photos={gallery.alumni} className="pb-14 sm:pb-20" heightClass="h-52 sm:h-64" duration={55} />

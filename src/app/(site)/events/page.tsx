@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CalendarCard } from "@/components/sections/shared/CalendarCard";
 import { EventCard } from "@/components/sections/shared/EventCard";
 import { NoUpcoming } from "@/components/sections/shared/NoUpcoming";
+import { EventCalendar, type CalendarEvent } from "@/components/sections/events/EventCalendar";
 import { EventsHeader } from "@/components/sections/events/EventsHeader";
 import { PhotoMarquee } from "@/components/sections/shared/PhotoMarquee";
 import { gallery } from "@/content/gallery";
@@ -10,7 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/content/site";
-import { formatDateTime } from "@/lib/dates";
+import { formatDateTime, turkuDay } from "@/lib/dates";
 import { getPastEvents, getUpcomingEvents, type LumaEvent } from "@/lib/luma";
 
 export const metadata: Metadata = {
@@ -27,8 +28,22 @@ function groupByMonth(events: LumaEvent[]) {
   return [...groups.entries()];
 }
 
+function toCalendar(events: LumaEvent[], upcoming: boolean): CalendarEvent[] {
+  return events.map((e) => ({
+    id: e.id,
+    title: e.title,
+    url: e.url,
+    date: turkuDay(e.start),
+    time: formatDateTime(e.start).time,
+    upcoming,
+  }));
+}
+
 export default async function EventsPage() {
   const [upcoming, past] = await Promise.all([getUpcomingEvents(), getPastEvents()]);
+  const calendar = [...toCalendar(upcoming ?? [], true), ...toCalendar(past, false)];
+  // Open on the month of the next event, or the latest past one if nothing is announced.
+  const startMonth = (upcoming?.[0] ? turkuDay(upcoming[0].start) : calendar[0]?.date)?.slice(0, 7);
 
   return (
     <>
@@ -38,7 +53,13 @@ export default async function EventsPage() {
       <section className="pb-14 sm:pb-20">
         <Container size="wide">
           <SectionHeading title="Next on the calendar" />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {/* The month at a glance (upcoming and past), as wide as the cards below */}
+          {startMonth && (
+            <div className="mt-10">
+              <EventCalendar events={calendar} initialMonth={startMonth} />
+            </div>
+          )}
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {upcoming?.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
