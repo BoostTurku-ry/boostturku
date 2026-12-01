@@ -32,7 +32,8 @@ export function WaysInSection() {
             <div className="sticky top-28">
               <div className="relative">
                 <CropMarks />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-line">
+                {/* Landscape, like the photos, so they show nearly whole instead of a zoomed-in slice. */}
+                <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-line">
                   {waysIn.map((item, i) => (
                     <Image
                       key={item.photo.src}
@@ -40,7 +41,7 @@ export function WaysInSection() {
                       alt={i === active ? item.photo.alt : ""}
                       aria-hidden={i !== active}
                       fill
-                      sizes="(min-width: 1024px) 38vw, 0px"
+                      sizes="(min-width: 1024px) 45vw, 0px"
                       style={{ objectPosition: item.photo.focus ?? DEFAULT_FOCUS }}
                       className={cn(
                         "object-cover transition-[opacity,transform] duration-700 ease-out",

@@ -13,7 +13,7 @@ export const programDetails: ProgramDetail[] = [
     summary:
       "An intensive accelerator for early-stage teams, held on-site in Turku every summer since 2011. It's free, and we never take equity.",
     status: { label: "2026 round completed · next round summer 2027", tone: "next" },
-    photo: photos.demoDaySpeaker,
+    photo: photos.journeyWinner,
     facts: [
       { label: "Format", value: "On-site in Turku" },
       { label: "Length", value: "About 8 weeks" },

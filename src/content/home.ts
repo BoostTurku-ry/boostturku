@@ -29,7 +29,7 @@ export const hero = {
     photos.journeyWinner,
     photos.eventSelfie,
     photos.boostSignSeaside,
-    photos.packedHall,
+    photos.redHallCrowd,
     photos.boostHerCelebration,
     photos.thumbsUp,
     photos.goldenGate,
@@ -43,7 +43,14 @@ export const hero = {
     photos.boostHerHosts,
     photos.winner2019,
     photos.slackOffice,
-    photos.boostSignCelebration,
+    photos.crewLineup,
+    photos.hoodieDuo,
+    photos.networkingGuests,
+    photos.popcornCrew,
+    photos.welcomeDuo,
+    photos.cottonCandy,
+    photos.redTeeDuo,
+    photos.deckChairs,
   ] satisfies Photo[],
 };
 
@@ -65,7 +72,7 @@ export const waysIn: { step: string; title: string; icon: BrandIconName; body: s
     icon: "event",
     body: "Talks, workshops, breakfasts and hackathons throughout the year. Every event is free and open to all.",
     cta: { label: "Browse events", href: "/events" },
-    photo: photos.packedHall,
+    photo: photos.seatedAudience,
   },
   {
     step: "02",
@@ -73,7 +80,7 @@ export const waysIn: { step: string; title: string; icon: BrandIconName; body: s
     icon: "rocketLaunch",
     body: "Structured programs take you from first idea to a pitch in front of investors, with experienced coaches.",
     cta: { label: "Explore programs", href: "/programs" },
-    photo: photos.demoDaySpeaker,
+    photo: photos.programsTalk,
   },
   {
     step: "03",
@@ -81,7 +88,7 @@ export const waysIn: { step: string; title: string; icon: BrandIconName; body: s
     icon: "groups",
     body: "Become a member, volunteer or join the board. Boost is run by students, and shaped by the people in it.",
     cta: { label: "Get involved", href: "/get-involved" },
-    photo: photos.breakfastPrep,
+    photo: photos.popcornCrew,
   },
 ];
 
@@ -147,7 +154,7 @@ export const lifeAtBoost = {
 };
 
 export const galleryPhotos: Photo[] = [
-  photos.boostSignCelebration,
+  photos.crewLineup,
   photos.redLightDuo,
   photos.boostHerHosts,
   photos.goldenGate,
