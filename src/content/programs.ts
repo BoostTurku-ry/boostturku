@@ -204,7 +204,7 @@ export const programDetails: ProgramDetail[] = [
     summary:
       "A 2026 pilot with the City of Turku: up to €5,000 for students and researchers to test whether an early business idea can work.",
     status: { label: "2026 applications closed", tone: "closed" },
-    photo: photos.winner2019,
+    photo: photos.pitchCallToAction,
     facts: [
       { label: "Grant", value: "Up to €5,000 per idea" },
       { label: "2026 budget", value: "€30,000 in total" },

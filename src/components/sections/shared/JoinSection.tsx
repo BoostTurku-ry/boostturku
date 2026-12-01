@@ -35,7 +35,7 @@ export function JoinSection() {
 
         <div className="relative min-h-72 p-3 lg:col-span-5 lg:min-h-0 lg:p-4 lg:pl-0">
           <Photo
-            photo={photos.teamRedHoodies}
+            photo={photos.crewBoostBanner}
             className="h-full min-h-72 rounded-[1.5rem]"
             sizes="(min-width: 1024px) 40vw, 95vw"
           />

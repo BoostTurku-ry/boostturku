@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     type: "website",
     locale: "en_FI",
-    images: ["/images/community/team-red-hoodies.jpg"],
+    images: ["/images/community/crew-lineup.jpg"],
   },
 };
 
