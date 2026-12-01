@@ -24,3 +24,8 @@ export function formatEventDate(isoDate: string) {
 export function formatDateTime(isoTimestamp: string) {
   return parts(new Date(isoTimestamp));
 }
+
+/** The calendar day (YYYY-MM-DD) of an ISO timestamp in Turku time. */
+export function turkuDay(isoTimestamp: string) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(isoTimestamp));
+}
