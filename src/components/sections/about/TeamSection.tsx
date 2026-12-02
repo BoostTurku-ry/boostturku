@@ -3,42 +3,44 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ContactIcons } from "@/components/ui/ContactIcons";
 import { Container } from "@/components/ui/Container";
 import { PORTRAIT_FOCUS } from "@/components/ui/Photo";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { board, boardEmail, director } from "@/content/about";
+import { BoardYears } from "@/components/sections/about/BoardYears";
+import { board, boardEmail, currentBoardYear, director, pastBoards } from "@/content/about";
 import type { Person } from "@/content/types";
 
 export function TeamSection() {
   return (
     <section className="border-t border-line bg-surface py-14 sm:py-20">
       <Container size="wide">
-        <SectionHeading
-          title="Board 2026"
+        <BoardYears
+          currentYear={currentBoardYear}
+          past={pastBoards}
           intro="Boost is run by a student board elected each year at our fall association meeting, together with our executive director and head coach."
           action={
             <a
               href={`mailto:${boardEmail}`}
               className="inline-flex h-10 items-center rounded-sm border border-ink/20 px-5 text-sm font-medium text-ink transition-colors hover:border-ink"
             >
-              Email the board · {boardEmail}
+              Email the Board
             </a>
           }
+          current={
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+              {/* Director first */}
+              <li className="col-span-2 sm:col-span-3 lg:col-span-1">
+                <Reveal y={14}>
+                  <PersonCard person={director} />
+                </Reveal>
+              </li>
+              {board.map((person, i) => (
+                <li key={person.name}>
+                  <Reveal delay={(i % 4) * 0.06} y={14}>
+                    <PersonCard person={person} />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          }
         />
-
-        <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-          {/* Director first */}
-          <li className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <Reveal y={14}>
-              <PersonCard person={director} />
-            </Reveal>
-          </li>
-          {board.map((person, i) => (
-            <li key={person.name}>
-              <Reveal delay={(i % 4) * 0.06} y={14}>
-                <PersonCard person={person} />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   );

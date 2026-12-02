@@ -88,6 +88,46 @@ export const board: Person[] = [
   },
 ];
 
+/** The year of the current board (shown with photos on the About page). */
+export const currentBoardYear = 2026;
+
+/**
+ * Earlier boards, names only, newest first. Leave `members` empty for years we
+ * don't have yet: the year shows on the About page but can't be opened.
+ * Sources: 2024 from the 2024 site prototype, 2021 from the blog post
+ * "Who are the 2021 board members?" (roles weren't listed there, except the chair).
+ */
+export const pastBoards: { year: number; members: { name: string; role?: string }[] }[] = [
+  { year: 2025, members: [] },
+  {
+    year: 2024,
+    members: [
+      { name: "Sami Al-Khafaji", role: "Chair" },
+      { name: "Atte Vitikainen", role: "Vice Chair" },
+      { name: "Oliver Seila", role: "Head of Finance" },
+      { name: "Ella Jokipii", role: "Head of Marketing" },
+      { name: "Juho Aaltonen", role: "Head of External Relations" },
+      { name: "Ahmed Faik Demirel", role: "Head of Community" },
+      { name: "Juhana Kuparinen", role: "Head of Startups" },
+    ],
+  },
+  { year: 2023, members: [] },
+  { year: 2022, members: [] },
+  {
+    year: 2021,
+    members: [
+      { name: "Juha Laurila", role: "Chair" },
+      { name: "Mikael Uusitalo" },
+      { name: "Sameh Katr" },
+      { name: "Ekaterina Berdysheva" },
+      { name: "Elisha Baniya" },
+      { name: "Jani Rusi" },
+      { name: "Anthony Sundström" },
+      { name: "Venla Elovaara" },
+    ],
+  },
+];
+
 /** Shared inbox that reaches the whole board (published on the old site). */
 export const boardEmail = "board@boostturku.com";
 
