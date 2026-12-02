@@ -1,6 +1,6 @@
 "use client";
 
-import { DashboardSquare01Icon, File02Icon, InboxIcon, ShieldUserIcon, UserGroupIcon } from "@hugeicons/core-free-icons";
+import { DashboardSquare01Icon, File02Icon, InboxIcon, News01Icon, ShieldUserIcon, UserGroupIcon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Count, Icon } from "@/components/admin/ui";
@@ -13,6 +13,7 @@ const items = [
   { href: "/admin/applications", label: "Applications", icon: File02Icon, count: "applications" as const },
   { href: "/admin/members", label: "Members", icon: UserGroupIcon },
   { href: "/admin/messages", label: "Messages", icon: InboxIcon, count: "messages" as const },
+  { href: "/admin/blog", label: "Blog", icon: News01Icon },
   { href: "/admin/access", label: "Board access", icon: ShieldUserIcon },
 ];
 

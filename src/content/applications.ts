@@ -72,6 +72,14 @@ export const applyMenu: { title: string; kinds: ApplicationKind[] }[] = [
 ];
 export const isApplicationKind = (v: string): v is ApplicationKind => v in applicationKinds;
 
+/**
+ * Only listed in the Apply menu, and only reachable at /apply/<kind>, while a round
+ * is open. Outside that the page sends visitors to Get involved (board members
+ * signed in to the admin can still open it to check a draft).
+ */
+export const openOnlyKinds: readonly ApplicationKind[] = ["board", "chair"];
+export const isOpenOnly = (kind: ApplicationKind) => openOnlyKinds.includes(kind);
+
 export const applicationStatuses = ["new", "reviewing", "shortlisted", "accepted", "declined"] as const;
 export type ApplicationStatus = (typeof applicationStatuses)[number];
 

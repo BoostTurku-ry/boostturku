@@ -25,6 +25,7 @@ type RoundSettingsFormProps = {
 export function RoundSettingsForm({ round, opensLocal, closesLocal }: RoundSettingsFormProps) {
   const [state, action, pending] = useActionState<SaveRoundState, FormData>(saveRound, { status: "idle" });
   const [dirty, setDirty] = useState(false);
+  const [noDeadline, setNoDeadline] = useState(!closesLocal);
   const isChair = round.kind === "chair";
   const message = pending ? "Saving…" : dirty ? "Unsaved changes" : state.message;
 
@@ -82,10 +83,24 @@ export function RoundSettingsForm({ round, opensLocal, closesLocal }: RoundSetti
             <Field label="Opens" hint="Finnish time">
               <input type="datetime-local" name="opens_at" defaultValue={opensLocal} required className={inputClass} />
             </Field>
-            <Field label="Closes" hint="Finnish time">
-              <input type="datetime-local" name="closes_at" defaultValue={closesLocal} required className={inputClass} />
+            <Field label="Closes" hint={noDeadline ? "No closing date: open until you unpublish it." : "Finnish time"}>
+              <input
+                type="datetime-local"
+                name="closes_at"
+                defaultValue={closesLocal}
+                required={!noDeadline}
+                disabled={noDeadline}
+                className={cn(inputClass, noDeadline && "opacity-50")}
+              />
             </Field>
           </div>
+          <Switch
+            name="no_deadline"
+            checked={noDeadline}
+            onChange={setNoDeadline}
+            label="No closing date"
+            description="Keep the round open all the time, e.g. for volunteers. Each application is deleted 12 months after it's sent."
+          />
           <Field label="Introduction" hint="Shown next to the form. Optional. Markdown works: **bold**, lists and links.">
             <textarea
               name="intro"

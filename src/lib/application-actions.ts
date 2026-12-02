@@ -110,8 +110,12 @@ export async function submitApplication(kind: string, _prev: ApplyState, data: F
         `Hi ${firstName},`,
         existing
           ? `Your answers for ${round.title} have been updated.`
-          : `Thanks for applying to ${round.title}. Your application is in, and the Boost board will be in touch after applications close on ${formatDeadline(round.closes_at)}.`,
-        "If you need to change something before the deadline, just submit the form again with the same email address.",
+          : round.closes_at
+            ? `Thanks for applying to ${round.title}. Your application is in, and the Boost board will be in touch after applications close on ${formatDeadline(round.closes_at)}.`
+            : `Thanks for applying to ${round.title}. Your application is in, and the Boost board will be in touch soon.`,
+        round.closes_at
+          ? "If you need to change something before the deadline, just submit the form again with the same email address."
+          : "If you need to change something, just submit the form again with the same email address.",
         "Best,\nThe Boost Turku board",
         `How we handle application data: ${env.siteUrl}/privacy#applications`,
       ],

@@ -78,7 +78,7 @@ async function RoundView({ params, searchParams }: Props) {
         }
         intro={
           <>
-            {applicationKinds[round.kind].label} · {formatShortDate(round.opens_at)} – {formatShortDate(round.closes_at)}
+            {applicationKinds[round.kind].label} · {formatShortDate(round.opens_at)} – {round.closes_at ? formatShortDate(round.closes_at) : "no closing date"}
           </>
         }
         action={
@@ -109,7 +109,7 @@ async function RoundView({ params, searchParams }: Props) {
             key={JSON.stringify(round.questions) + round.title}
             round={round}
             opensLocal={toHelsinkiInput(round.opens_at)}
-            closesLocal={toHelsinkiInput(round.closes_at)}
+            closesLocal={round.closes_at ? toHelsinkiInput(round.closes_at) : ""}
           />
           <Card as="section" className="border-boost/25">
             <div className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">

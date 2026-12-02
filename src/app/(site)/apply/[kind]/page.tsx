@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ApplicationForm } from "@/components/sections/apply/ApplicationForm";
@@ -9,9 +9,10 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Photo } from "@/components/ui/Photo";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { applicationKinds, isApplicationKind, type ApplicationKind } from "@/content/applications";
+import { applicationKinds, isApplicationKind, isOpenOnly, type ApplicationKind } from "@/content/applications";
 import { getApplyInfo, type ApplyInfo } from "@/content/applyInfo";
 import { site } from "@/content/site";
+import { getAdmin } from "@/lib/admin/auth";
 import { getPublishedRounds, pickRound } from "@/lib/applications";
 import { cn } from "@/lib/cn";
 import { formatDeadline } from "@/lib/helsinki-time";
@@ -37,7 +38,7 @@ export default async function ApplyPage({ params }: PageProps<"/apply/[kind]">) 
 
   const info = getApplyInfo(kind);
 
-  return (
+  const page = (
     <>
       <section className="pt-28 pb-14 sm:pt-32 sm:pb-20">
         <Container size="wide">
@@ -50,6 +51,25 @@ export default async function ApplyPage({ params }: PageProps<"/apply/[kind]">) 
       {info?.faq && info.faq.length > 0 && <FaqSection items={info.faq} />}
     </>
   );
+
+  // Board and chair pages exist only while their applications are open.
+  if (isOpenOnly(kind)) {
+    return (
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <OnlyWhileOpen kind={kind}>{page}</OnlyWhileOpen>
+      </Suspense>
+    );
+  }
+  return page;
+}
+
+async function OnlyWhileOpen({ kind, children }: { kind: ApplicationKind; children: React.ReactNode }) {
+  await connection();
+  const picked = pickRound(await getPublishedRounds(kind));
+  if (picked?.state === "open") return children;
+  // Signed-in board members can still open it, e.g. to check a draft round.
+  if (await getAdmin()) return children;
+  redirect("/get-involved");
 }
 
 async function Round({ kind }: { kind: ApplicationKind }) {
@@ -123,12 +143,15 @@ async function Round({ kind }: { kind: ApplicationKind }) {
           <dl className="mt-6 border-t border-line">
             <div className="flex justify-between gap-4 border-b border-line py-3 text-sm">
               <dt className="text-ink-muted">Deadline</dt>
-              <dd className="text-right font-medium text-ink">{formatDeadline(round.closes_at)}</dd>
+              <dd className="text-right font-medium text-ink">{round.closes_at ? formatDeadline(round.closes_at) : "None, apply any time"}</dd>
             </div>
-            <div className="flex justify-between gap-4 border-b border-line py-3 text-sm">
-              <dt className="text-ink-muted">Cost</dt>
-              <dd className="font-medium text-ink">Free</dd>
-            </div>
+            {/* Only programs have a price to mention; volunteering and board roles don't. */}
+            {meta.programHref.startsWith("/programs") && (
+              <div className="flex justify-between gap-4 border-b border-line py-3 text-sm">
+                <dt className="text-ink-muted">Cost</dt>
+                <dd className="font-medium text-ink">Free</dd>
+              </div>
+            )}
           </dl>
           {round.intro && <div className="prose-boost mt-6 text-base" dangerouslySetInnerHTML={{ __html: renderMarkdown(round.intro) }} />}
           <p className="mt-6 text-sm text-ink-muted">

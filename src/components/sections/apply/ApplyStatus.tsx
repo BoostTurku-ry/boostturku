@@ -34,7 +34,7 @@ export async function ApplyStatus({ kind, fallback }: ApplyStatusProps) {
 
   return (
     <>
-      <StatusPill label={`Applications open · closes ${formatShortDate(picked.round.closes_at)}`} tone="open" className="w-full justify-center sm:w-auto" />
+      <StatusPill label={picked.round.closes_at ? `Applications open · closes ${formatShortDate(picked.round.closes_at)}` : "Applications open"} tone="open" className="w-full justify-center sm:w-auto" />
       <ButtonLink href={`/apply/${kind}`} arrow>
         Apply now
       </ButtonLink>
@@ -60,8 +60,8 @@ export async function BoardApplyCallout() {
           Applications are open
         </p>
         <p className="mt-2 text-white/70">
-          {chairOpen && `Chairperson applications close ${formatShortDate(chairOpen.closes_at)}. `}
-          {boardOpen && `Board applications close ${formatShortDate(boardOpen.closes_at)}.`}
+          {chairOpen?.closes_at && `Chairperson applications close ${formatShortDate(chairOpen.closes_at)}. `}
+          {boardOpen?.closes_at && `Board applications close ${formatShortDate(boardOpen.closes_at)}.`}
         </p>
       </div>
       <div className="flex flex-wrap gap-3">

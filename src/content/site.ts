@@ -40,6 +40,7 @@ export const mainNav: NavLink[] = [
   { label: "Programs", href: "/programs" },
   { label: "Events", href: "/events" },
   { label: "Alumni", href: "/alumni" },
+  { label: "Blog", href: "/blog" },
   // BoostHer has its own look and header, so it opens in a new tab.
   { label: "BoostHer", href: "/boosther", external: true },
 ];
@@ -50,6 +51,7 @@ export const footerNav: NavLink[] = [
   { label: "Events", href: "/events" },
   { label: "Alumni", href: "/alumni" },
   { label: "BoostHer", href: "/boosther" },
+  { label: "Blog", href: "/blog" },
   { label: "Get involved", href: "/get-involved" },
   { label: "Contact", href: "/contact" },
 ];

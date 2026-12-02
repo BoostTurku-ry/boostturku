@@ -182,3 +182,47 @@ export function applicationsCsv(round: Round, applications: Application[]) {
   );
   return [header.map(cell).join(","), ...rows].join("\r\n");
 }
+
+/* ------------------------------------------------------------------ */
+/* Blog                                                                 */
+/* ------------------------------------------------------------------ */
+
+export type AdminPost = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  body: string;
+  cover_url: string | null;
+  cover_alt: string;
+  author: string;
+  status: "draft" | "published";
+  published_at: string | null;
+  updated_at: string;
+};
+
+export type AdminPostRow = Pick<AdminPost, "id" | "slug" | "title" | "author" | "status" | "published_at" | "updated_at" | "cover_url">;
+
+export async function listPosts() {
+  const supabase = await adminClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .select("id, slug, title, author, status, published_at, updated_at, cover_url")
+    // Drafts first (no publish date), then the newest published.
+    .order("published_at", { ascending: false, nullsFirst: true })
+    .order("updated_at", { ascending: false })
+    .returns<AdminPostRow[]>();
+  if (error) throw new Error(`Could not load posts: ${error.message}`);
+  return data ?? [];
+}
+
+export async function getAdminPost(id: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const supabase = await adminClient();
+  const { data } = await supabase
+    .from("posts")
+    .select("id, slug, title, excerpt, body, cover_url, cover_alt, author, status, published_at, updated_at")
+    .eq("id", id)
+    .maybeSingle<AdminPost>();
+  return data;
+}
