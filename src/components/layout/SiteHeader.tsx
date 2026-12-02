@@ -93,9 +93,12 @@ export function SiteHeader() {
                   )}
                   {item.label}
                   {item.external && (
-                    <span aria-hidden className="ml-1 text-[10px]">
-                      ↗
-                    </span>
+                    <>
+                      <span aria-hidden className="ml-1 text-[10px]">
+                        ↗
+                      </span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </>
                   )}
                 </Link>
                 {item.href === "/events" && <ApplyMenu dark={dark} hovered={hovered === "apply"} onHover={() => setHovered("apply")} />}
@@ -148,7 +151,14 @@ export function SiteHeader() {
               className="flex items-baseline gap-4 border-b border-line py-4"
             >
               <span className="meta-label text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
-              <span className="heading text-3xl text-ink">{item.label}</span>
+              <span className="heading text-3xl text-ink">
+                {item.label}
+                {item.external && (
+                  <span aria-hidden className="ml-2 text-lg text-ink-muted">
+                    ↗
+                  </span>
+                )}
+              </span>
             </Link>
           ))}
         </nav>

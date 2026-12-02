@@ -41,7 +41,8 @@ export const mainNav: NavLink[] = [
   { label: "Events", href: "/events" },
   { label: "Alumni", href: "/alumni" },
   { label: "Blog", href: "/blog" },
-  { label: "BoostHer", href: "/boosther" },
+  // BoostHer has its own look and header, so it opens in a new tab.
+  { label: "BoostHer", href: "/boosther", external: true },
 ];
 
 export const footerNav: NavLink[] = [

@@ -31,6 +31,22 @@
   --color-her-ink: #1f2f7a; /* navy accent text */
   --color-her-night: #1a2358; /* navy panels */
 
+  /* The BoostHer page's own palette, from the BoostHer brand guidelines. The surface and
+     text tokens flip in dark mode (below); bh-red, bh-navy and bh-blush stay fixed. */
+  --color-bh-paper: #ffffff; /* page background */
+  --color-bh-card: #ffffff; /* cards on coloured bands */
+  --color-bh-ink: #0e2d73; /* text: Her blue */
+  --color-bh-accent: #c4161c; /* accent words and labels: Boost red */
+  --color-bh-rosa: #ffdbdc; /* background rosa */
+  --color-bh-dusty: #dfbabb; /* dusty rose: the disc behind the header arches */
+  --color-bh-gray: #e9e6e6; /* background gray */
+  --color-bh-beige: #f5e8d9; /* background beige */
+  --color-bh-wine: #4d080a; /* purple brown: quote band and footer */
+  --color-bh-red: #c4161c; /* button fill */
+  --color-bh-red-dark: #a01116;
+  --color-bh-navy: #0e2d73; /* always-dark navy band */
+  --color-bh-blush: #ffdbdc; /* rosa text on dark bands */
+
   /* Admin panel: a soft canvas with raised panels, and status colours for applications. */
   --color-canvas: #f6f5f3;
   --color-panel: #ffffff;
@@ -88,6 +104,16 @@
   --color-her-soft: #1c1618;
   --color-her-ink: #b4c0ff;
   --color-her-night: #171d3d;
+  --color-bh-paper: #0f1226;
+  --color-bh-card: #181c36;
+  --color-bh-ink: #e8eaf4;
+  --color-bh-accent: #ff7377;
+  --color-bh-rosa: #251521;
+  --color-bh-dusty: #4a2533;
+  --color-bh-gray: #151930;
+  --color-bh-beige: #1c1826;
+  --color-bh-wine: #33060a;
+  --color-bh-navy: #152a63;
   --color-canvas: #0f0e0e;
   --color-panel: #181616;
   --color-good: #63cf96;
@@ -118,7 +144,10 @@
   --font-display: var(--font-bricolage), system-ui, sans-serif; /* hero headline, big numbers */
   --font-heading: var(--font-bricolage), system-ui, sans-serif; /* page, section and card headings */
   --font-sans: var(--font-instrument), system-ui, sans-serif; /* body, interface, small labels */
-  --font-serif: var(--font-instrument-serif), Georgia, serif; /* BoostHer accents only; the font loads on that page */
+  /* BoostHer page only (fonts load in its layout, styles/boosther-fonts.ts). */
+  --font-bh-display: var(--font-playfair), "Times New Roman", serif;
+  --font-bh-body: var(--font-source-serif), "Times New Roman", serif;
+  --font-bh-label: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
