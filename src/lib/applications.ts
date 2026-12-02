@@ -11,7 +11,8 @@ export type Round = {
   title: string;
   intro: string;
   opens_at: string;
-  closes_at: string;
+  /** Null when the round has no closing date (stays open). */
+  closes_at: string | null;
   is_published: boolean;
   questions: Question[];
   show_candidates: boolean;
@@ -45,6 +46,7 @@ export async function getPublishedRounds(kind: ApplicationKind): Promise<Round[]
 
 export function roundState(round: Round, now = Date.now()): RoundState {
   if (now < Date.parse(round.opens_at)) return "upcoming";
+  if (!round.closes_at) return "open";
   return now < Date.parse(round.closes_at) ? "open" : "closed";
 }
 
@@ -83,7 +85,7 @@ export async function getCandidates(round: Round): Promise<Candidate[]> {
   }));
 }
 
-export type KindStatus = { state: RoundState; closes_at: string; opens_at: string } | null;
+export type KindStatus = { state: RoundState; closes_at: string | null; opens_at: string } | null;
 
 /**
  * Where each kind stands right now (for the header's Apply menu). Rounds are

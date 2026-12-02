@@ -110,7 +110,7 @@ The Boost board uses them to select participants or candidates and to contact yo
 
 **Legal basis:** taking steps at your request to take part in a program or run for the board (GDPR Art. 6(1)(b)), and your consent for publishing a chair candidate profile (Art. 6(1)(a)).
 
-**How long we keep it:** applications are deleted 12 months after the application round closes. If you're selected, we keep what's needed to run the program or the board term.`,
+**How long we keep it:** applications are deleted 12 months after the application round closes (for rounds that are always open, such as volunteering, 12 months after you apply). If you're selected, we keep what's needed to run the program or the board term.`,
     },
     {
       id: "events",

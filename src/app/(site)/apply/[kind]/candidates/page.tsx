@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
-import { getCandidates, getPublishedRounds } from "@/lib/applications";
+import { getCandidates, getPublishedRounds, pickRound } from "@/lib/applications";
 
 export const metadata: Metadata = {
   title: "Chairperson candidates",
@@ -41,16 +41,20 @@ export default async function CandidatesPage({ params }: PageProps<"/apply/[kind
 async function Candidates() {
   await connection();
   // The most recent chair round that has the candidates page switched on.
-  const round = (await getPublishedRounds("chair")).find((r) => r.show_candidates);
+  const rounds = await getPublishedRounds("chair");
+  const round = rounds.find((r) => r.show_candidates);
+  const chairOpen = pickRound(rounds)?.state === "open";
   const candidates = round ? await getCandidates(round) : [];
 
   if (!candidates.length) {
     return (
       <div className="mt-12 max-w-2xl rounded-2xl border border-dashed border-line p-8 text-ink-soft">
         <p>No candidates are listed yet. Check back closer to the association meeting.</p>
-        <ButtonLink href="/apply/chair" variant="outline" className="mt-6" arrow>
-          Run for chair
-        </ButtonLink>
+        {chairOpen && (
+          <ButtonLink href="/apply/chair" variant="outline" className="mt-6" arrow>
+            Run for chair
+          </ButtonLink>
+        )}
       </div>
     );
   }

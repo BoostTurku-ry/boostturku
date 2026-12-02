@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { applicationKinds } from "@/content/applications";
+import { applicationKinds, isOpenOnly, type ApplicationKind } from "@/content/applications";
 import { programDetails } from "@/content/programs";
 import { getPublishedPosts } from "@/lib/blog";
 
@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((p) => ({ url: `${BASE}${p}` })),
     ...programDetails.map((p) => ({ url: `${BASE}/programs/${p.slug}` })),
-    ...Object.keys(applicationKinds).map((kind) => ({ url: `${BASE}/apply/${kind}` })),
+    ...(Object.keys(applicationKinds) as ApplicationKind[]).filter((k) => !isOpenOnly(k)).map((kind) => ({ url: `${BASE}/apply/${kind}` })),
     ...(await getPublishedPosts()).map((p) => ({ url: `${BASE}/blog/${p.slug}`, lastModified: p.published_at })),
   ];
 }

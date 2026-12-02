@@ -20,7 +20,6 @@ export const ways: { title: string; body: string; cta?: { label: string; href: s
   {
     title: "Join the board",
     body: "Each autumn a new chairperson is elected at the fall association meeting and forms the next year's board. Board members run every event and program.",
-    cta: { label: "Board applications", href: "/apply/board" },
   },
   {
     title: "Earn credits",

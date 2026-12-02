@@ -24,11 +24,18 @@ export async function GET(request: NextRequest) {
   const { data: oldRounds } = await db.from("application_rounds").select("id").lt("closes_at", yearAgo);
   const oldRoundIds = (oldRounds ?? []).map((r) => r.id as string);
 
-  const [messages, members, applications] = await Promise.all([
+  // Rounds with no closing date (always open): applications go 12 months after they were sent.
+  const { data: openEnded } = await db.from("application_rounds").select("id").is("closes_at", null);
+  const openEndedIds = (openEnded ?? []).map((r) => r.id as string);
+
+  const [messages, members, applications, openEndedApplications] = await Promise.all([
     db.from("contact_messages").delete({ count: "exact" }).lt("created_at", yearAgo),
     db.from("members").delete({ count: "exact" }).lt("left_at", yearAgo),
     oldRoundIds.length
       ? db.from("applications").delete({ count: "exact" }).in("round_id", oldRoundIds)
+      : Promise.resolve({ count: 0, error: null }),
+    openEndedIds.length
+      ? db.from("applications").delete({ count: "exact" }).in("round_id", openEndedIds).lt("created_at", yearAgo)
       : Promise.resolve({ count: 0, error: null }),
   ]);
 
@@ -55,8 +62,8 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     deletedMessages: messages.count ?? 0,
     deletedFormerMembers: members.count ?? 0,
-    deletedApplications: applications.count ?? 0,
+    deletedApplications: (applications.count ?? 0) + (openEndedApplications.count ?? 0),
     backup,
-    errors: [messages.error?.message, members.error?.message, applications.error?.message].filter(Boolean),
+    errors: [messages.error?.message, members.error?.message, applications.error?.message, openEndedApplications.error?.message].filter(Boolean),
   });
 }

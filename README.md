@@ -123,13 +123,13 @@ Forms save to **Supabase** (free plan), emails go through **Resend**, and the si
 - Images are resized in the browser and stored in the public `blog` bucket in Supabase Storage. Paste or drop images straight into the text.
 - The publish date can be changed to backdate a post. **Unpublish** turns it back into a draft.
 - Links from the old Webflow site keep working: `/post/<slug>` redirects to `/blog/<slug>`, and `/blogs` and `/resources` go to `/blog`. The 103 old Webflow posts keep their original addresses.
-- Applications are deleted 12 months after their round closes.
+- Applications are deleted 12 months after their round closes. Rounds with no closing date (e.g. volunteering) delete each application 12 months after it was sent.
 
 **One-time setup**
 
 *Now (no domain needed)*
 1. **Supabase:** create a project in the **EU North (Stockholm)** region, under a Boost-owned login (not a personal one).
-   - Create the tables by running **all four** files in `supabase/migrations/`, oldest first, in the SQL editor (`…_init.sql`, `…_applications.sql`, `…_volunteer_applications.sql`, `…_blog.sql`). Or from this folder: `npx supabase link --project-ref <project ref>`, then `npx supabase db push`.
+   - Create the tables by running **all five** files in `supabase/migrations/`, oldest first, in the SQL editor (`…_init.sql`, `…_applications.sql`, `…_volunteer_applications.sql`, `…_blog.sql`, `…_open_ended_rounds.sql`). Or from this folder: `npx supabase link --project-ref <project ref>`, then `npx supabase db push`.
    - Add the first board member: `insert into public.admins (email, name) values ('you@boostturku.com', 'Your Name');`. Add the rest of the board from `/admin/access`.
    - Authentication → URL Configuration: set the Site URL to the live address (the `.vercel.app` one for now) and add these redirect URLs: `https://www.boostturku.com/auth/callback`, the production `.vercel.app` address plus `/auth/callback`, `https://*-<vercel-team-slug>.vercel.app/auth/callback` (preview branches like staging; the team slug is the last part of a preview URL) and `http://localhost:3000/auth/callback`. Don't allow every `*.vercel.app`: that would accept other people's sites too.
    - Until Resend is connected, Supabase's built-in sender only emails members of your Supabase team, and only a few per hour. Sign in with an address that's on the team until then.

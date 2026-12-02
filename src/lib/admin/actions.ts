@@ -184,7 +184,8 @@ export async function createRound(data: FormData) {
   const opensAt = String(data.get("opens_at") ?? "");
   const closesAt = String(data.get("closes_at") ?? "");
   const opens = opensAt ? fromHelsinkiInput(opensAt) : new Date().toISOString();
-  const closes = closesAt ? fromHelsinkiInput(closesAt) : new Date(Date.now() + 30 * 864e5).toISOString();
+  // No closing time given: the round stays open until it's unpublished.
+  const closes = closesAt ? fromHelsinkiInput(closesAt) : null;
   const title = String(data.get("title") ?? "").trim().slice(0, 120) || `${applicationKinds[kind].label} ${new Date(opens).getFullYear()}`;
 
   const supabase = await createUserClient();
@@ -194,7 +195,7 @@ export async function createRound(data: FormData) {
       kind,
       title,
       opens_at: opens,
-      closes_at: closes > opens ? closes : new Date(Date.parse(opens) + 30 * 864e5).toISOString(),
+      closes_at: closes && closes <= opens ? new Date(Date.parse(opens) + 30 * 864e5).toISOString() : closes,
       questions: defaultQuestions[kind],
       is_published: false,
       show_candidates: false,
@@ -219,10 +220,12 @@ export async function saveRound(_prev: SaveRoundState, data: FormData): Promise<
   const questions = parseQuestions(String(data.get("questions") ?? "[]"), kind === "chair");
 
   if (title.length < 3) return { status: "error", message: "Give the round a title." };
-  if (!opens || !closes) return { status: "error", message: "Set both the opening and closing time." };
+  const noDeadline = data.get("no_deadline") === "on";
+  if (!opens) return { status: "error", message: "Set the opening time." };
+  if (!noDeadline && !closes) return { status: "error", message: "Set the closing time, or turn on No closing date." };
   const opensAt = fromHelsinkiInput(opens);
-  const closesAt = fromHelsinkiInput(closes);
-  if (closesAt <= opensAt) return { status: "error", message: "The closing time must be after the opening time." };
+  const closesAt = noDeadline ? null : fromHelsinkiInput(closes);
+  if (closesAt && closesAt <= opensAt) return { status: "error", message: "The closing time must be after the opening time." };
   if (!questions) return { status: "error", message: "The questions couldn't be read. Reload the page and try again." };
 
   const supabase = await createUserClient();

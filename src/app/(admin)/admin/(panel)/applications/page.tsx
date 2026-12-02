@@ -68,11 +68,11 @@ function NewRoundDialog() {
             <Field label="Opens">
               <input type="datetime-local" name="opens_at" required className={inputClass} />
             </Field>
-            <Field label="Closes">
-              <input type="datetime-local" name="closes_at" required className={inputClass} />
+            <Field label="Closes" hint="Leave empty for no closing date.">
+              <input type="datetime-local" name="closes_at" className={inputClass} />
             </Field>
           </div>
-          <p className="text-xs text-ink-muted">Times are Finnish time.</p>
+          <p className="text-xs text-ink-muted">Times are Finnish time. A round with no closing date stays open until you unpublish it, e.g. for volunteers.</p>
         </div>
         <div className="flex justify-end gap-2 border-t border-line px-6 py-4">
           <button type="button" popoverTarget="new-round" popoverTargetAction="hide" className={buttonClass("ghost")}>
@@ -112,7 +112,7 @@ function RoundRow({ r }: { r: AdminRound }) {
           {r.new_count > 0 && <span className="block text-xs font-medium text-boost">{r.new_count} new</span>}
         </span>
         <span className="text-[13px] text-ink-muted tabular-nums">
-          {formatShortDate(r.opens_at)} – {formatShortDate(r.closes_at)}
+          {formatShortDate(r.opens_at)} – {r.closes_at ? formatShortDate(r.closes_at) : "no end"}
         </span>
         <Icon icon={ArrowRight01Icon} className="hidden text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink md:block" />
       </Link>

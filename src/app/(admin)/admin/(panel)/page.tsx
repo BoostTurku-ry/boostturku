@@ -137,7 +137,7 @@ async function Overview() {
                       {r.new_count > 0 && <span className="text-boost"> · {r.new_count} new</span>}
                     </span>
                     <Status tone={state === "open" ? "good" : "neutral"} className="justify-self-end">
-                      {state === "open" ? `Open until ${formatShortDate(r.closes_at)}` : `Opens ${formatShortDate(r.opens_at)}`}
+                      {state === "open" ? (r.closes_at ? `Open until ${formatShortDate(r.closes_at)}` : "Always open") : `Opens ${formatShortDate(r.opens_at)}`}
                     </Status>
                   </Link>
                 </li>

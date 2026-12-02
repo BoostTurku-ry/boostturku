@@ -4,11 +4,27 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { applicationKinds, applyMenu, type ApplicationKind } from "@/content/applications";
+import { applicationKinds, applyMenu, isOpenOnly, type ApplicationKind } from "@/content/applications";
 import type { KindStatus } from "@/lib/applications";
 import { cn } from "@/lib/cn";
 
 type Statuses = Partial<Record<ApplicationKind, KindStatus>>;
+
+/** Board and chair are listed all year but can only be opened while their applications are open. */
+const isLocked = (kind: ApplicationKind, statuses: Statuses) => isOpenOnly(kind) && statuses[kind]?.state !== "open";
+
+/** Shown in place of a link for locked items: same layout, greyed out, not clickable. */
+function LockedItem({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span aria-disabled="true" title="Applications aren't open right now" className={cn("block cursor-not-allowed opacity-50", className)}>
+      {children}
+    </span>
+  );
+}
+
+function ClosedTag() {
+  return <span className="meta-label shrink-0 text-[10px] text-ink-muted">Applications closed</span>;
+}
 
 const short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Helsinki" });
 
@@ -34,7 +50,7 @@ function StatusTag({ status }: { status?: KindStatus }) {
     return (
       <span className="meta-label inline-flex shrink-0 items-center gap-1.5 text-[10px] text-boost">
         <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-boost" />
-        Open · closes {short.format(new Date(status.closes_at))}
+        {status.closes_at ? `Open · closes ${short.format(new Date(status.closes_at))}` : "Open"}
       </span>
     );
   }
@@ -125,21 +141,32 @@ export function ApplyMenu({ dark, hovered, onHover }: ApplyMenuProps) {
             <div key={group.title} className="p-2">
               <p className="meta-label px-2 pb-2 text-[10px] text-ink-muted">{group.title}</p>
               <ul>
-                {group.kinds.map((kind) => (
-                  <li key={kind}>
-                    <Link
-                      href={`/apply/${kind}`}
-                      onClick={() => setOpen(false)}
-                      className="group block rounded-sm px-2 py-2 transition-colors hover:bg-ink/[0.04]"
-                    >
+                {group.kinds.map((kind) => {
+                  const body = (
+                    <>
                       <span className="flex items-center justify-between gap-3">
                         <span className="text-sm font-medium text-ink group-hover:text-boost">{applicationKinds[kind].label}</span>
-                        <StatusTag status={statuses[kind]} />
+                        {isLocked(kind, statuses) ? <ClosedTag /> : <StatusTag status={statuses[kind]} />}
                       </span>
                       <span className="mt-0.5 block text-xs text-ink-muted">{applicationKinds[kind].blurb}</span>
-                    </Link>
-                  </li>
-                ))}
+                    </>
+                  );
+                  return (
+                    <li key={kind}>
+                      {isLocked(kind, statuses) ? (
+                        <LockedItem className="rounded-sm px-2 py-2">{body}</LockedItem>
+                      ) : (
+                        <Link
+                          href={`/apply/${kind}`}
+                          onClick={() => setOpen(false)}
+                          className="group block rounded-sm px-2 py-2 transition-colors hover:bg-ink/[0.04]"
+                        >
+                          {body}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -160,10 +187,19 @@ export function MobileApplyList({ onNavigate }: { onNavigate: () => void }) {
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {group.kinds.map((kind) => (
               <li key={kind}>
-                <Link href={`/apply/${kind}`} onClick={onNavigate} className="flex items-center justify-between gap-3 py-3">
-                  <span className="text-ink">{applicationKinds[kind].label}</span>
-                  <StatusTag status={statuses[kind]} />
-                </Link>
+                {isLocked(kind, statuses) ? (
+                  <LockedItem>
+                    <span className="flex items-center justify-between gap-3 py-3">
+                      <span className="text-ink">{applicationKinds[kind].label}</span>
+                      <ClosedTag />
+                    </span>
+                  </LockedItem>
+                ) : (
+                  <Link href={`/apply/${kind}`} onClick={onNavigate} className="flex items-center justify-between gap-3 py-3">
+                    <span className="text-ink">{applicationKinds[kind].label}</span>
+                    <StatusTag status={statuses[kind]} />
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
