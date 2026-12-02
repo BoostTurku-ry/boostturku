@@ -102,7 +102,7 @@ The text, photos and history behind this site come from the knowledgebase in `..
 
 ## Backend and admin
 
-Forms save to **Supabase** (free plan), emails go through **Resend**, and the site runs on **Vercel**. The board manages members and messages at `/admin`.
+Forms save to **Supabase** (free plan), emails go through **Resend**, and the site runs on **Vercel**. The board manages members, messages, applications and the blog at `/admin`.
 
 **How it fits together**
 - Public forms (`src/lib/forms.ts`) validate input, drop spam (hidden field and a per-email rate limit), and insert with the secret key.
@@ -117,13 +117,19 @@ Forms save to **Supabase** (free plan), emails go through **Resend**, and the si
 - While a published round is open, the program page shows "Applications open · closes …" with an Apply button, and the Get involved page shows board and chair calls to action. The public pages update as soon as you save.
 - Review: statuses (new, reviewing, shortlisted, accepted, declined), board notes, email, delete, and CSV export with one column per question. Applicants who reapply with the same email update their answers.
 - Chair rounds: applicants can agree to be published. With "Candidates page" on, candidates you approve appear at `/apply/chair/candidates` with only the answers marked public.
+
+**Blog** (`/admin/blog`)
+- **New post** starts a draft. Write in the editor (Markdown, with a toolbar for headings, lists, links and images, and a preview tab), add a cover image, excerpt and author, then **Publish**. It appears at `/blog/<address>` straight away.
+- Images are resized in the browser and stored in the public `blog` bucket in Supabase Storage. Paste or drop images straight into the text.
+- The publish date can be changed to backdate a post. **Unpublish** turns it back into a draft.
+- Links from the old Webflow site keep working: `/post/<slug>` redirects to `/blog/<slug>`, and `/blogs` and `/resources` go to `/blog`. The 103 old Webflow posts keep their original addresses.
 - Applications are deleted 12 months after their round closes.
 
 **One-time setup**
 
 *Now (no domain needed)*
 1. **Supabase:** create a project in the **EU North (Stockholm)** region, under a Boost-owned login (not a personal one).
-   - Create the tables by running **all three** files in `supabase/migrations/`, oldest first, in the SQL editor (`…_init.sql`, `…_applications.sql`, `…_volunteer_applications.sql`). Or from this folder: `npx supabase link --project-ref <project ref>`, then `npx supabase db push`.
+   - Create the tables by running **all four** files in `supabase/migrations/`, oldest first, in the SQL editor (`…_init.sql`, `…_applications.sql`, `…_volunteer_applications.sql`, `…_blog.sql`). Or from this folder: `npx supabase link --project-ref <project ref>`, then `npx supabase db push`.
    - Add the first board member: `insert into public.admins (email, name) values ('you@boostturku.com', 'Your Name');`. Add the rest of the board from `/admin/access`.
    - Authentication → URL Configuration: set the Site URL to the live address (the `.vercel.app` one for now) and add these redirect URLs: `https://www.boostturku.com/auth/callback`, the production `.vercel.app` address plus `/auth/callback`, `https://*-<vercel-team-slug>.vercel.app/auth/callback` (preview branches like staging; the team slug is the last part of a preview URL) and `http://localhost:3000/auth/callback`. Don't allow every `*.vercel.app`: that would accept other people's sites too.
    - Until Resend is connected, Supabase's built-in sender only emails members of your Supabase team, and only a few per hour. Sign in with an address that's on the team until then.
