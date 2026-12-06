@@ -140,8 +140,8 @@ Forms save to **Supabase** (free plan), emails go through **Resend**, and the si
 
 *When the domain is available*
 3. **Domain:** in Vercel → Settings → Domains, add `www.boostturku.com` as the main domain and `boostturku.com` redirecting to it, then create the DNS records Vercel shows. In Supabase, change the Site URL to `https://www.boostturku.com`.
-4. **Resend:** add the `boostturku.com` domain, add the DNS records it shows (DKIM, plus SPF and MX on the `send` subdomain, so they don't touch the domain's normal email), wait until it says Verified, and create an API key with sending access.
-   - In Vercel, add `RESEND_API_KEY` and `EMAIL_FROM` (an address on the verified domain, e.g. `Boost Turku <noreply@boostturku.com>`), optionally `BACKUP_EMAIL`, and redeploy.
+4. **Resend:** add the `mail.boostturku.com` subdomain (EU region), add the DNS records it shows (DKIM, plus SPF and MX on `send.mail`) in Squarespace DNS, wait until it says Verified, and create an API key with sending access. Using a subdomain keeps the Google Workspace mail on `boostturku.com` untouched; its existing DMARC policy also covers the subdomain, so skip Resend's optional DMARC record.
+   - In Vercel, add `RESEND_API_KEY` and `EMAIL_FROM` (an address on the verified domain, e.g. `Boost Turku <noreply@mail.boostturku.com>`), optionally `BACKUP_EMAIL`, and redeploy.
    - In Supabase, Authentication → Emails → SMTP settings: turn on custom SMTP with host `smtp.resend.com`, port 465, user `resend`, the API key as password, and the same sender address. Sign-in links then reach any board member.
    - Optional: to let sign-in links open on a different device than the one that requested them, change the Magic Link template's link to `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email`.
    - Test: send yourself a message through the contact form and check that `NOTIFY_EMAIL` gets the note.

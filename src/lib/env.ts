@@ -28,7 +28,7 @@ export const env = {
   supabasePublishableKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
   supabaseSecretKey: process.env.SUPABASE_SECRET_KEY ?? "",
   resendApiKey: process.env.RESEND_API_KEY ?? "",
-  emailFrom: process.env.EMAIL_FROM ?? "Boost Turku <noreply@boostturku.com>",
+  emailFrom: process.env.EMAIL_FROM ?? "Boost Turku <noreply@mail.boostturku.com>",
   /** Where the board is notified about new members and messages. */
   notifyEmail: process.env.NOTIFY_EMAIL ?? "",
   /** Weekly member-register backup goes here (optional). */
