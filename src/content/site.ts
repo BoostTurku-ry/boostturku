@@ -19,7 +19,8 @@ export const site = {
     membership: "/get-involved",
     ideaForm:
       "https://docs.google.com/forms/d/e/1FAIpQLSd_ULN2AkSZfvyD5y9d382OG2rkIfactWh3MfMhYMD3QQ9xXw/viewform",
-    boostHer: "/boosther",
+    /** BoostHer's own site. The /boosther page still exists but nothing links to it. */
+    boostHer: "https://boosther.boostturku.com",
   },
   /** Community chats: the Telegram channel for news, the WhatsApp community for chatting. */
   community: {
@@ -42,7 +43,7 @@ export const mainNav: NavLink[] = [
   { label: "Alumni", href: "/alumni" },
   { label: "Blog", href: "/blog" },
   // BoostHer has its own look and header, so it opens in a new tab.
-  { label: "BoostHer", href: "/boosther", external: true },
+  { label: "BoostHer", href: "https://boosther.boostturku.com", external: true },
 ];
 
 export const footerNav: NavLink[] = [
@@ -50,7 +51,7 @@ export const footerNav: NavLink[] = [
   { label: "Programs", href: "/programs" },
   { label: "Events", href: "/events" },
   { label: "Alumni", href: "/alumni" },
-  { label: "BoostHer", href: "/boosther" },
+  { label: "BoostHer", href: "https://boosther.boostturku.com" },
   { label: "Blog", href: "/blog" },
   { label: "Get involved", href: "/get-involved" },
   { label: "Contact", href: "/contact" },

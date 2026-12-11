@@ -134,7 +134,7 @@ export const programs: Program[] = [
     description:
       "Workshops, mentoring and founder nights that lower the threshold for women and underrepresented founders.",
     when: "Year-round",
-    href: "/boosther",
+    href: "https://boosther.boostturku.com",
     photo: photos.boostHerCelebration,
   },
 ];
