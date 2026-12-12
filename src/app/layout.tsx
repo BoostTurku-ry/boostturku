@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { themeInitScript } from "@/lib/theme";
-import { bricolage, instrumentSans } from "@/styles/fonts";
+import { alata, instrumentSans } from "@/styles/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,10 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${instrumentSans.variable} h-full antialiased`}
+      className={`${alata.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <head>
-        {/* Applies the saved theme (light by default) before first paint, so there is no flash. */}
+        {/* Applies the saved theme, or the device's light/dark setting, before first paint so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-full flex-col">{children}</body>

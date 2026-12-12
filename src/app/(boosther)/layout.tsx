@@ -6,7 +6,7 @@ import { boostHerFonts } from "@/styles/boosther-fonts";
 /**
  * BoostHer's own chrome: its logo, fonts and palette instead of the Boost header and
  * footer, since the page stands in for the old boosther.boostturku.com. It shares the
- * site's light/dark setting (light by default); the bh-* tokens carry both palettes.
+ * site's light/dark setting (the device's by default); the bh-* tokens carry both palettes.
  */
 export default function BoostHerLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -141,8 +141,8 @@
 }
 
 @theme inline {
-  --font-display: var(--font-bricolage), system-ui, sans-serif; /* hero headline, big numbers */
-  --font-heading: var(--font-bricolage), system-ui, sans-serif; /* page, section and card headings */
+  --font-display: var(--font-alata), system-ui, sans-serif; /* hero headline, big numbers */
+  --font-heading: var(--font-alata), system-ui, sans-serif; /* page, section and card headings */
   --font-sans: var(--font-instrument), system-ui, sans-serif; /* body, interface, small labels */
   /* BoostHer page only (fonts load in its layout, styles/boosther-fonts.ts). */
   --font-bh-display: var(--font-playfair), "Times New Roman", serif;
@@ -160,6 +160,8 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
+    /* Alata has no bold: show it as designed instead of a smeared fake bold. */
+    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -196,17 +198,15 @@
 }
 
 @layer utilities {
-  /* Brand moments (hero headline, big numbers): Bricolage Grotesque, extra bold. */
+  /* Brand moments (hero headline, big numbers): Alata. */
   .heading-display {
     font-family: var(--font-display);
-    /* Always the large "display" cut, so widths don't change with screen size. */
-    font-variation-settings: "opsz" 96;
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1;
   }
 
-  /* Page, section and card headings: Bricolage Grotesque, bold, tight. */
+  /* Page, section and card headings: Alata, tight. */
   .heading {
     font-family: var(--font-heading);
     font-weight: 700;
