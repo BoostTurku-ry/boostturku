@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${alata.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <head>
-        {/* Applies the saved theme (light by default) before first paint, so there is no flash. */}
+        {/* Applies the saved theme, or the device's light/dark setting, before first paint so there is no flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-full flex-col">{children}</body>
