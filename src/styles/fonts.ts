@@ -1,16 +1,15 @@
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Alata, Instrument_Sans } from "next/font/google";
 
 /**
  * Two typefaces, both under the SIL Open Font License, downloaded by Next.js at
  * build time and served from our own domain (no font files in this repo).
- * - Bricolage Grotesque: headings, the hero headline and big numbers.
+ * - Alata: headings, the hero headline and big numbers. It has one weight (regular).
  * - Instrument Sans: body copy, interface text and small labels.
  */
-export const bricolage = Bricolage_Grotesque({
+export const alata = Alata({
   subsets: ["latin", "latin-ext"],
-  weight: "variable",
-  axes: ["opsz", "wdth"],
-  variable: "--font-bricolage",
+  weight: "400",
+  variable: "--font-alata",
   display: "swap",
 });
 

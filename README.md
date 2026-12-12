@@ -70,7 +70,7 @@ Professional and minimal, with a community feel that comes from the photography 
   - **No gradients.** The brandbook's gradient glows were tried and dropped.
   - Tokens live in `globals.css`.
 - **Type:**
-  - **Bricolage Grotesque** is for headings (`heading`), the hero headline and big numbers (`heading-display`).
+  - **Alata** is for headings (`heading`), the hero headline and big numbers (`heading-display`). It has a single weight, so the site turns off the browser's fake bold.
   - **Instrument Sans** is for body text, interface text and small caps labels (`meta-label`).
   - Both are under the SIL Open Font License, loaded with `next/font/google` and served from our own domain. The brandbook fonts (Clash Display, Switzer) aren't used.
 - **Icons:** Material Symbols in solid Boost red, used sparingly next to headlines (`components/brand/BrandIcon`).
@@ -170,7 +170,7 @@ Not covered by the MIT licence:
 - **Content:** texts, program descriptions and the privacy pages are © Boost Turku ry.
 - **Photos** in `public/images` belong to Boost Turku ry and the photographers, and show real people. Don't reuse them.
 - **The Boost name, logo and brand** are Boost Turku ry's and may not be used to represent another organisation.
-- **Fonts:** Bricolage Grotesque and Instrument Sans are under the SIL Open Font License and are downloaded by Next.js at build time; no font files are stored in this repo.
+- **Fonts:** Alata and Instrument Sans are under the SIL Open Font License and are downloaded by Next.js at build time; no font files are stored in this repo.
 - **Partner and alumni company logos** (`public/images/partners`, `public/images/alumni`) are trademarks of their owners, shown only to identify them.
 - **React Bits components** (`src/components/reactbits/`) are © David Haz under their own licence (MIT + Commons Clause, see the folder's `LICENSE.md`).
 - **Icons:** Material Symbols paths in `src/components/brand/BrandIcon.tsx` are © Google under the Apache License 2.0. The Telegram and WhatsApp glyphs come from Simple Icons (CC0) and are trademarks of their owners.
