@@ -10,7 +10,7 @@ import { signOut } from "@/lib/admin/actions";
 import { getAdmin } from "@/lib/admin/auth";
 import { getNavCounts } from "@/lib/admin/data";
 
-const toggleClass = "size-8 rounded-lg border-0 bg-transparent text-ink-muted hover:bg-ink/[0.05] hover:text-ink";
+const toggleClass = "size-8 text-ink-muted hover:text-ink";
 
 /** Admin shell: a sidebar on large screens, a top bar with scrolling tabs on small ones. Each page checks access itself. */
 export default function PanelLayout({ children }: LayoutProps<"/admin">) {

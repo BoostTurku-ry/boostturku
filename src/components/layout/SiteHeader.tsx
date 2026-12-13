@@ -108,7 +108,7 @@ export function SiteHeader() {
         </LayoutGroup>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className={dark ? "border-white/15 bg-white/5 text-white hover:border-white/40" : undefined} />
+          <ThemeToggle className={dark ? "text-white/75 hover:text-white" : undefined} />
           <ButtonLink href="/get-involved" className="hidden h-10 sm:inline-flex">
             Join Boost
           </ButtonLink>

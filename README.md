@@ -31,6 +31,7 @@ src/
 │   ├── layout/             SiteHeader, SiteFooter, ScrollBar (the site's own page scrollbar)
 │   ├── motion/             Our own small animation helpers (Reveal…)
 │   ├── reactbits/          Third-party React Bits components (vendored, see its README)
+│   ├── magicui/            Third-party Magic UI components (vendored, MIT)
 │   ├── sections/<page>/    Page sections, grouped by page (home, about, alumni, boosther, programs, forms)
 │   ├── sections/shared/    Sections used on several pages (PageHero, FAQ, Join, EventCard…)
 │   └── ui/                 Reusable primitives: Button, Badge, Container, Photo, SectionHeading
@@ -173,6 +174,7 @@ Not covered by the MIT licence:
 - **Fonts:** Alata and Instrument Sans are under the SIL Open Font License and are downloaded by Next.js at build time; no font files are stored in this repo.
 - **Partner and alumni company logos** (`public/images/partners`, `public/images/alumni`) are trademarks of their owners, shown only to identify them.
 - **React Bits components** (`src/components/reactbits/`) are © David Haz under their own licence (MIT + Commons Clause, see the folder's `LICENSE.md`).
+- **Magic UI components** (`src/components/magicui/`) are © Magic UI under the MIT licence (see the folder's `LICENSE.md`).
 - **Icons:** Material Symbols paths in `src/components/brand/BrandIcon.tsx` are © Google under the Apache License 2.0. The Telegram and WhatsApp glyphs come from Simple Icons (CC0) and are trademarks of their owners.
 
 Dependencies are installed from npm and aren't stored in this repo. They're MIT-licensed except GSAP, which uses its own [no-charge licence](https://gsap.com/standard-license) that allows use on websites.

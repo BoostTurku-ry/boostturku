@@ -140,6 +140,14 @@
   transition: none !important;
 }
 
+/* The theme toggle (Magic UI animated theme toggler) reveals the new theme in a
+   circle from the button; it animates these view-transition layers itself. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @theme inline {
   --font-display: var(--font-alata), system-ui, sans-serif; /* hero headline, big numbers */
   --font-heading: var(--font-alata), system-ui, sans-serif; /* page, section and card headings */
