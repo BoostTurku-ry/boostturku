@@ -68,7 +68,7 @@ export function BoostHerHeader() {
         </nav>
 
         <div className="relative z-10 flex items-center gap-2">
-          <ThemeToggle className="border-bh-ink/15 bg-transparent text-bh-ink hover:border-bh-ink/40" />
+          <ThemeToggle className="text-bh-ink/75 hover:text-bh-ink" />
           <a
             href="#join"
             className="hidden h-10 items-center rounded-sm bg-bh-red px-5 text-sm font-medium text-white transition-colors hover:bg-bh-red-dark sm:inline-flex"

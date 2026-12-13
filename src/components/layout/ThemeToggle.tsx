@@ -1,60 +1,38 @@
 "use client";
 
-import { applyTheme, getTheme } from "@/lib/theme";
+import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
+import { useTheme } from "@/hooks/useTheme";
 import { cn } from "@/lib/cn";
+import { applyTheme, type Theme } from "@/lib/theme";
 
 /**
- * Day/night switch. The icon is driven purely by CSS (`dark:` variant on the
- * <html data-theme> attribute), so server and client markup always match.
+ * Day/night switch: Magic UI's animated theme toggler, which reveals the new
+ * theme in a circle growing from the button. It runs "controlled", so the site's
+ * own theme (the data-theme attribute and its saved choice) stays the one source of truth.
  */
 export function ThemeToggle({ className }: { className?: string }) {
-  const toggle = () => {
-    const next = getTheme() === "dark" ? "light" : "dark";
+  const theme = useTheme();
+
+  const change = (next: Theme) => {
     const root = document.documentElement;
-    // Switch instantly: suspend all transitions for a frame, then restore them.
+    // Switch every colour at once: suspend transitions for a frame, then restore them.
     root.classList.add("theme-switching");
     applyTheme(next);
-    void root.offsetHeight; // force the new styles to apply before re-enabling transitions
+    void root.offsetHeight;
     requestAnimationFrame(() => root.classList.remove("theme-switching"));
   };
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
+    <AnimatedThemeToggler
+      theme={theme}
+      onThemeChange={change}
+      duration={500}
       aria-label="Toggle dark mode"
       title="Toggle day / night"
       className={cn(
-        "relative grid size-10 cursor-pointer place-items-center overflow-hidden rounded-sm border border-line bg-surface text-ink transition-colors hover:border-ink/30",
+        "grid size-10 cursor-pointer place-items-center text-ink-soft transition-colors hover:text-ink [&_svg]:size-[19px] [&_svg]:stroke-[1.8]",
         className,
       )}
-    >
-      {/* Sun: visible in light mode */}
-      <svg
-        aria-hidden
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        className="theme-icon absolute size-[18px] transition-all duration-200 ease-out dark:translate-y-6 dark:rotate-90 dark:opacity-0"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-      </svg>
-      {/* Moon: visible in dark mode */}
-      <svg
-        aria-hidden
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="theme-icon absolute size-[18px] -translate-y-6 -rotate-90 opacity-0 transition-all duration-200 ease-out dark:translate-y-0 dark:rotate-0 dark:opacity-100"
-      >
-        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
-      </svg>
-    </button>
+    />
   );
 }
