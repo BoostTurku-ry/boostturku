@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { BoostLogo } from "@/components/brand/BoostLogo";
+import { LogoHat } from "@/components/holiday/Christmas";
 import { ApplyMenu, MobileApplyList } from "@/components/layout/ApplyMenu";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { ButtonLink } from "@/components/ui/Button";
@@ -66,8 +67,9 @@ export function SiteHeader() {
             : "h-16 border-transparent bg-transparent",
         )}
       >
-        <Link href="/" className="text-boost" aria-label="Boost Turku home" onClick={() => setOpen(false)}>
+        <Link href="/" className="relative text-boost" aria-label="Boost Turku home" onClick={() => setOpen(false)}>
           <BoostLogo className="h-6 sm:h-7" />
+          <LogoHat />
         </Link>
 
         <LayoutGroup>

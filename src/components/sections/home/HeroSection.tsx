@@ -1,3 +1,4 @@
+import { HeroChristmas } from "@/components/holiday/Christmas";
 import { Reveal } from "@/components/motion/Reveal";
 import BlurText from "@/components/reactbits/BlurText";
 import RotatingText from "@/components/reactbits/RotatingText";
@@ -14,6 +15,7 @@ import { hero } from "@/content/home";
 export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden pb-14 sm:pb-20">
+      <HeroChristmas />
       <Container size="wide" className="pt-32 sm:pt-36 lg:pt-[max(8rem,17svh)]">
         <div className="mx-auto max-w-6xl text-center">
           <h1 className="sr-only">
