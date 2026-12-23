@@ -140,6 +140,46 @@
   transition: none !important;
 }
 
+/* Christmas 2026 (components/holiday/Christmas.tsx); the components switch themselves off on 1 January 2027. */
+.xmas-aurora {
+  animation: xmas-fade-in 3s ease-out both;
+}
+@keyframes xmas-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.xmas-flake {
+  animation: xmas-fall linear infinite;
+}
+@keyframes xmas-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 110svh, 0);
+  }
+}
+.xmas-sway {
+  animation: xmas-sway ease-in-out infinite alternate;
+}
+@keyframes xmas-sway {
+  from {
+    transform: translateX(-16px) rotate(0deg);
+  }
+  to {
+    transform: translateX(16px) rotate(90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake {
+    display: none;
+  }
+  .xmas-aurora {
+    animation: none;
+  }
+}
+
 /* The theme toggle (Magic UI animated theme toggler) reveals the new theme in a
    circle from the button; it animates these view-transition layers itself. */
 ::view-transition-old(root),
