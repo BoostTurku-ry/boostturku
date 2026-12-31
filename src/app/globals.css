@@ -180,6 +180,57 @@
   }
 }
 
+/* New Year 2027 (components/holiday/NewYear.tsx): the greeting comes in softly, holds,
+   then blinks out. Reduced motion gets a plain fade. */
+.ny-greeting {
+  animation: ny-greeting 5.2s ease-out both;
+}
+@keyframes ny-greeting {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    filter: blur(6px);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  78% {
+    opacity: 1;
+  }
+  81% {
+    opacity: 0.1;
+  }
+  84% {
+    opacity: 1;
+  }
+  87% {
+    opacity: 0.05;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ny-greeting-calm {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-greeting {
+    animation-name: ny-greeting-calm;
+  }
+}
+
 /* The theme toggle (Magic UI animated theme toggler) reveals the new theme in a
    circle from the button; it animates these view-transition layers itself. */
 ::view-transition-old(root),
